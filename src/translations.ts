@@ -1,0 +1,289 @@
+// Bilingual content for Foam Party Pittsburgh
+// English (EN) and Spanish (ES)
+
+export const translations = {
+  en: {
+    // Navbar
+    nav: {
+      protocols: "Protocols",
+      gallery: "Gallery",
+      videos: "Videos",
+      bookNow: "Get Quote",
+      phone: "(412) 555-FOAM",
+    },
+    // Hero
+    hero: {
+      badge: "EST. 2024 · Pittsburgh, PA",
+      welcome: "Welcome to",
+      title: "Foam Party Pittsburgh",
+      subtitle: "The ultimate foam party experience for birthdays, festivals, corporate events, and backyard celebrations. Safe. Clean. Unforgettable.",
+      bookNow: "Get Quote",
+      contactUs: "Contact Us",
+    },
+    // Protocols
+    protocols: {
+      eyebrow: "SAFETY & SATISFACTION GUARANTEED",
+      title: "Core ",
+      titleAccent: "Protocols",
+      card1: {
+        title: "100% Satisfaction",
+        body: "Our hypoallergenic, biodegradable foam is safe for all ages, pets, and the environment. We use only the highest quality solutions that leave no residue and are completely non-toxic.",
+      },
+      card2: {
+        title: "Pro Equipment",
+        body: "We use commercial-grade FoamDaddy machines that fill any space with mountains of foam in minutes. Professional setup, consistent output, and reliable performance every time.",
+      },
+      card3: {
+        title: "Any Occasion",
+        body: "From intimate backyard birthday parties to massive festival crowds, we scale our operations to fit your needs. No event too small, no crowd too large.",
+      },
+    },
+    // Photo Marquee
+    marquee: {
+      eyebrow: "VISUAL LOGS · RECENT EVENTS",
+      event1: "Birthday Party",
+      event2: "Corporate Event",
+      event3: "Festival",
+      event4: "Backyard Bash",
+      event5: "School Event",
+      event6: "Community Fair",
+      event7: "Graduation Party",
+      event8: "Block Party",
+      event9: "Family Reunion",
+      event10: "Summer Camp",
+    },
+    // Video Section
+    video: {
+      overlay: "This is what we do",
+    },
+    // Testimonials
+    testimonials: {
+      title: "What people ",
+      titleAccent: "say",
+      review1: {
+        text: "We did this for my daughter's 7th birthday and the kids went absolutely insane. Best party decision we ever made.",
+        author: "Maria G.",
+      },
+      review2: {
+        text: "Brought them out for our company picnic. Professional, fast setup, everyone from interns to executives was in the foam. 10/10.",
+        author: "Derek P.",
+      },
+      review3: {
+        text: "I was nervous about the mess but they left our yard cleaner than before. Incredible experience.",
+        author: "Samantha R.",
+      },
+    },
+    // FAQ
+    faq: {
+      title: "Got ",
+      titleAccent: "questions",
+      titleEnd: "?",
+      q1: "Is the foam safe for kids and pets?",
+      a1: "Absolutely! Our foam solution is hypoallergenic, non-toxic, biodegradable, and completely safe for children and pets. It's made from plant-based ingredients and has been tested extensively.",
+      q2: "How much space do I need?",
+      a2: "We can work with any space! For small gatherings, a standard backyard works perfectly. For larger events, we recommend at least 20x20 feet for optimal foam coverage. We'll assess your space during booking.",
+      q3: "Do you provide the water supply?",
+      a3: "We can work with your existing water source (garden hose connection) or bring our own water tanks for an additional fee. We'll discuss the best option during the booking process.",
+      q4: "How long does setup and cleanup take?",
+      a4: "Setup takes about 20-30 minutes, and cleanup is typically 15-20 minutes. Our foam dissolves naturally, so there's minimal residue. We leave your space exactly as we found it.",
+      q5: "What happens if it rains?",
+      a5: "Foam parties are even more fun in the rain! However, for safety reasons, we may reschedule in case of severe weather or lightning. We offer flexible rescheduling at no extra cost.",
+      q6: "How far in advance should I book?",
+      a6: "We recommend booking 2-4 weeks in advance, especially for weekend events. However, we can often accommodate last-minute requests if our schedule allows. Contact us to check availability!",
+    },
+    // Booking Form
+    booking: {
+      title: "Request a Quote",
+      subtitle: "Tell us about your event and we'll get back to you within 24 hours",
+      fullName: "Full Name",
+      email: "Email Address",
+      phone: "Phone Number",
+      guests: "Number of Guests",
+      address: "Event Address",
+      date: "Event Date",
+      time: "Preferred Time",
+      waterAccess: "Water Access Available?",
+      powerGrid: "Power Outlet Available?",
+      terrain: "Surface Type",
+      yes: "Yes",
+      no: "No",
+      unknown: "Not Sure",
+      yard: "Yard / Grass",
+      pavement: "Pavement",
+      indoor: "Indoor",
+      mix: "Mixed Surface",
+      additionalDetails: "Additional Details",
+      submit: "Send Request",
+      submitting: "Sending...",
+    },
+    // Confirmation
+    confirmation: {
+      title: "Your foam is on the way!",
+      message: "We'll contact you within 24 hours",
+      share: "Share on Instagram",
+      backToSite: "Back to site",
+    },
+    // Email Subscription
+    subscribe: {
+      emoji: "🎉",
+      title: "Get early access to deals & events",
+      subtitle: "Join the list. Be the first to know about discounts, new dates, and foam drops.",
+      placeholder: "Enter your email",
+      button: "Subscribe",
+      success: "You're in! 🫧",
+      disclaimer: "No spam. Unsubscribe anytime.",
+    },
+    // Footer
+    footer: {
+      tagline: "Bringing the cleanest, craziest fun to Pittsburgh",
+      phone: "(412) 555-FOAM",
+      email: "hello@foampartypgh.com",
+      copyright: "© 2024 Foam Party Pittsburgh. All rights reserved.",
+      privacy: "Privacy Policy",
+      terms: "Terms of Service",
+      status: "System Status",
+    },
+  },
+  es: {
+    // Navbar
+    nav: {
+      protocols: "Protocolos",
+      gallery: "Galería",
+      videos: "Videos",
+      bookNow: "Cotizar",
+      phone: "(412) 555-FOAM",
+    },
+    // Hero
+    hero: {
+      badge: "EST. 2024 · Pittsburgh, PA",
+      welcome: "Bienvenido a",
+      title: "Foam Party Pittsburgh",
+      subtitle: "La experiencia definitiva de fiesta de espuma para cumpleaños, festivales, eventos corporativos y celebraciones en el jardín. Segura. Limpia. Inolvidable.",
+      bookNow: "Cotizar Ahora",
+      contactUs: "Contáctanos",
+    },
+    // Protocols
+    protocols: {
+      eyebrow: "SEGURIDAD Y SATISFACCIÓN GARANTIZADAS",
+      title: "Protocolos ",
+      titleAccent: "Principales",
+      card1: {
+        title: "100% Satisfacción",
+        body: "Nuestra espuma hipoalergénica y biodegradable es segura para todas las edades, mascotas y el medio ambiente. Usamos solo soluciones de la más alta calidad que no dejan residuos y son completamente no tóxicas.",
+      },
+      card2: {
+        title: "Equipo Profesional",
+        body: "Usamos máquinas FoamDaddy de grado comercial que llenan cualquier espacio con montañas de espuma en minutos. Configuración profesional, producción consistente y rendimiento confiable cada vez.",
+      },
+      card3: {
+        title: "Cualquier Ocasion",
+        body: "Desde fiestas de cumpleaños íntimas en el jardín hasta multitudes masivas en festivales, escalamos nuestras operaciones para satisfacer tus necesidades. Ningún evento es demasiado pequeño, ninguna multitud demasiado grande.",
+      },
+    },
+    // Photo Marquee
+    marquee: {
+      eyebrow: "REGISTROS VISUALES · EVENTOS RECIENTES",
+      event1: "Fiesta de Cumpleaños",
+      event2: "Evento Corporativo",
+      event3: "Festival",
+      event4: "Fiesta en el Jardín",
+      event5: "Evento Escolar",
+      event6: "Feria Comunitaria",
+      event7: "Fiesta de Graduación",
+      event8: "Fiesta del Barrio",
+      event9: "Reunión Familiar",
+      event10: "Campamento de Verano",
+    },
+    // Video Section
+    video: {
+      overlay: "Esto es lo que hacemos",
+    },
+    // Testimonials
+    testimonials: {
+      title: "Lo que la gente ",
+      titleAccent: "dice",
+      review1: {
+        text: "Lo hicimos para el cumpleaños de mi hija de 7 años y los niños se volvieron locos. La mejor decisión de fiesta que tomamos.",
+        author: "María G.",
+      },
+      review2: {
+        text: "Los traje para nuestro picnic de empresa. Profesionales, configuración rápida, todos desde becarios hasta ejecutivos estaban en la espuma. 10/10.",
+        author: "Derek P.",
+      },
+      review3: {
+        text: "Estaba nerviosa por el desorden pero dejaron nuestro jardín más limpio que antes. Experiencia increíble.",
+        author: "Samantha R.",
+      },
+    },
+    // FAQ
+    faq: {
+      title: "¿Tienes ",
+      titleAccent: "preguntas",
+      titleEnd: "?",
+      q1: "¿Es la espuma segura para niños y mascotas?",
+      a1: "¡Absolutamente! Nuestra solución de espuma es hipoalergénica, no tóxica, biodegradable y completamente segura para niños y mascotas. Está hecha de ingredientes de origen vegetal y ha sido probada extensamente.",
+      q2: "¿Cuánto espacio necesito?",
+      a2: "¡Podemos trabajar en cualquier espacio! Para reuniones pequeñas, un jardín estándar funciona perfectamente. Para eventos más grandes, recomendamos al menos 20x20 pies para una cobertura óptima de espuma.",
+      q3: "¿Proporcionan el suministro de agua?",
+      a3: "Podemos trabajar con su fuente de agua existente (conexión de manguera de jardín) o traer nuestros propios tanques de agua por una tarifa adicional. Discutiremos la mejor opción durante el proceso de reserva.",
+      q4: "¿Cuánto tiempo toma la instalación y limpieza?",
+      a4: "La instalación toma aproximadamente 20-30 minutos, y la limpieza es típicamente de 15-20 minutos. Nuestra espuma se disuelve naturalmente, así que hay residuo mínimo.",
+      q5: "¿Qué pasa si llueve?",
+      a5: "¡Las fiestas de espuma son aún más divertidas bajo la lluvia! Sin embargo, por razones de seguridad, podemos reprogramar en caso de clima severo o rayos. Ofrecemos reprogramación flexible sin costo adicional.",
+      q6: "¿Con cuánta anticipación debo reservar?",
+      a6: "Recomendamos reservar con 2-4 semanas de anticipación, especialmente para eventos de fin de semana. Sin embargo, a menudo podemos acomodar solicitudes de último minuto si nuestro horario lo permite.",
+    },
+    // Booking Form
+    booking: {
+      title: "Solicitar Cotización",
+      subtitle: "Cuéntanos sobre tu evento y te responderemos en 24 horas",
+      fullName: "Nombre Completo",
+      email: "Correo Electrónico",
+      phone: "Número de Teléfono",
+      guests: "Número de Invitados",
+      address: "Dirección del Evento",
+      date: "Fecha del Evento",
+      time: "Hora Preferida",
+      waterAccess: "¿Acceso a Agua?",
+      powerGrid: "¿Tomacorriente Disponible?",
+      terrain: "Tipo de Superficie",
+      yes: "Sí",
+      no: "No",
+      unknown: "No Estoy Seguro",
+      yard: "Jardín / Pasto",
+      pavement: "Pavimento",
+      indoor: "Interior",
+      mix: "Superficie Mixta",
+      additionalDetails: "Detalles Adicionales",
+      submit: "Enviar Solicitud",
+      submitting: "Enviando...",
+    },
+    // Confirmation
+    confirmation: {
+      title: "¡Tu foam está en camino!",
+      message: "Te contactaremos dentro de 24 horas",
+      share: "Compartir en Instagram",
+      backToSite: "Volver al sitio",
+    },
+    // Email Subscription
+    subscribe: {
+      emoji: "🎉",
+      title: "Obtén acceso anticipado a ofertas y eventos",
+      subtitle: "Únete a la lista. Sé el primero en conocer descuentos, nuevas fechas y eventos de espuma.",
+      placeholder: "Ingresa tu correo",
+      button: "Suscribirse",
+      success: "¡Estás dentro! 🫧",
+      disclaimer: "Sin spam. Cancela cuando quieras.",
+    },
+    // Footer
+    footer: {
+      tagline: "Traemos la diversión más limpia y loca a Pittsburgh",
+      phone: "(412) 555-FOAM",
+      email: "hello@foampartypgh.com",
+      copyright: "© 2024 Foam Party Pittsburgh. Todos los derechos reservados.",
+      privacy: "Política de Privacidad",
+      terms: "Términos de Servicio",
+      status: "Estado del Sistema",
+    },
+  },
+};

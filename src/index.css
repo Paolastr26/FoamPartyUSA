@@ -1,0 +1,221 @@
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/700.css';
+@import '@fontsource/nunito/900.css';
+@import '@fontsource/caveat/400.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: #FAFAF7;
+  color: #2C2C2A;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(90deg, #38C9B0, #A78BFA, #F472B6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Blob animations */
+@keyframes blobBorderColor {
+  0%, 100% {
+    border-color: #38C9B0;
+  }
+  33% {
+    border-color: #A78BFA;
+  }
+  66% {
+    border-color: #F472B6;
+  }
+}
+
+@keyframes blobBreathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.blob-animate-border {
+  animation: blobBorderColor 6s ease-in-out infinite;
+}
+
+.blob-animate-breathe {
+  animation: blobBreathe 4s ease-in-out infinite;
+}
+
+/* Marquee animations */
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.marquee-left {
+  animation: marqueeLeft 35s linear infinite;
+}
+
+.marquee-right {
+  animation: marqueeRight 40s linear infinite;
+}
+
+.marquee-container:hover .marquee-left,
+.marquee-container:hover .marquee-right {
+  animation-play-state: paused;
+}
+
+/* Card hover animations */
+@keyframes bubblePop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.bubble-pop {
+  animation: bubblePop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Confirmation animation - bubbles floating up */
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-20vh);
+    opacity: 0;
+  }
+}
+
+.floating-bubble {
+  animation: floatUp linear forwards;
+  position: absolute;
+  bottom: -100px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* SVG checkmark draw animation */
+@keyframes drawCheck {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.draw-check {
+  stroke-dasharray: 100;
+  animation: drawCheck 1s ease-out forwards;
+}
+
+@keyframes drawCircle {
+  0% {
+    stroke-dashoffset: 314;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.draw-circle {
+  stroke-dasharray: 314;
+  animation: drawCircle 1s ease-out forwards;
+}
+
+/* FAQ accordion animation */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.accordion-content.open {
+  max-height: 500px;
+}
+
+/* Fade overlay for marquee edges */
+.marquee-fade-mask {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* Navbar transition */
+.navbar-scrolled {
+  background-color: white;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+
+/* Smooth hover transitions for cards */
+.protocol-card {
+  transition: transform 0.3s ease-out;
+}
+
+.protocol-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Form focus states */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-bottom-color: #38C9B0 !important;
+}
+
+/* Button hover effects */
+.btn-teal {
+  transition: all 0.2s ease;
+}
+
+.btn-teal:hover {
+  box-shadow: 0 4px 15px rgba(56, 201, 176, 0.4);
+}
+
+.btn-outline {
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: #38C9B0;
+  color: white;
+}

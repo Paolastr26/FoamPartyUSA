@@ -1,0 +1,110 @@
+import { useLanguage } from '../context/LanguageContext';
+import { Instagram, Facebook } from 'lucide-react';
+
+// TikTok icon as SVG since it's not in lucide-react
+const TikTokIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className="w-5 h-5"
+  >
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.21-1.69 4.83 4.83 0 0 1-1.69-3.21h-3v11.84a2.89 2.89 0 0 1-5.79 1.15c-.09-.27-.15-.55-.15-.84a2.88 2.88 0 0 1 2.88-2.88c.29 0 .57.04.84.11V8.2a6.38 6.38 0 0 0-6.36 6.35 6.38 6.38 0 0 0 6.35 6.36 6.38 6.38 0 0 0 6.36-6.35v-2.92A8.21 8.21 0 0 0 22 5.5a8.21 8.21 0 0 0-2.41 1.19z" />
+  </svg>
+);
+
+export default function Footer() {
+  const { t } = useLanguage();
+
+  const navLinks = [
+    { href: '#protocols', label: t.nav.protocols },
+    { href: '#gallery', label: t.nav.gallery },
+    { href: '#videos', label: t.nav.videos },
+    { href: '#book', label: t.nav.bookNow },
+  ];
+
+  return (
+    <footer style={{ background: '#2C2C2A' }}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+        <div className="grid md:grid-cols-3 gap-12 mb-12">
+          {/* Left column - Logo + tagline */}
+          <div>
+            <img
+              src="/src/assets/logo.svg"
+              alt="Foam Party Pittsburgh"
+              className="h-9 w-auto mb-4"
+            />
+            <p className="text-[#888] text-sm">{t.footer.tagline}</p>
+          </div>
+
+          {/* Center column - Navigation + Social */}
+          <div className="text-center">
+            <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-6">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-[#888] hover:text-[#38C9B0] transition-colors text-sm"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+            <div className="flex justify-center gap-4">
+              <a
+                href="https://www.instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#888] hover:text-[#38C9B0] transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram size={20} />
+              </a>
+              <a
+                href="https://www.facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#888] hover:text-[#38C9B0] transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook size={20} />
+              </a>
+              <a
+                href="https://www.tiktok.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#888] hover:text-[#38C9B0] transition-colors"
+                aria-label="TikTok"
+              >
+                <TikTokIcon />
+              </a>
+            </div>
+          </div>
+
+          {/* Right column - Contact */}
+          <div className="text-right">
+            <a
+              href="tel:4125553626"
+              className="text-white font-bold hover:text-[#38C9B0] transition-colors block mb-2"
+            >
+              {t.footer.phone}
+            </a>
+            <a
+              href="mailto:hello@foampartypgh.com"
+              className="text-[#888] hover:text-[#38C9B0] transition-colors text-sm"
+            >
+              {t.footer.email}
+            </a>
+            <p className="text-[#888] text-xs mt-4">{t.footer.copyright}</p>
+          </div>
+        </div>
+
+        {/* Bottom strip */}
+        <div className="border-t border-[#888]/20 pt-6 text-center">
+          <p className="text-[#888780] text-xs">
+            {t.footer.privacy} · {t.footer.terms} · {t.footer.status}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
