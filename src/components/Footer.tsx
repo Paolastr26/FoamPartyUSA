@@ -18,10 +18,10 @@ export default function Footer() {
   const { t } = useLanguage();
 
   const navLinks = [
-    { href: '#protocols', label: t.nav.protocols },
-    { href: '#gallery', label: t.nav.gallery },
-    { href: '#videos', label: t.nav.videos },
-    { href: '#book', label: t.nav.bookNow },
+    { href: '/#protocols', label: t.nav.protocols },
+    { href: '/#gallery', label: t.nav.gallery },
+    { href: '/#videos', label: t.nav.videos },
+    { href: '/#book', label: t.nav.bookNow },
   ];
 
   return (
@@ -103,7 +103,13 @@ export default function Footer() {
         {/* Bottom strip */}
         <div className="border-t border-[#888]/20 pt-6 text-center">
           <p className="text-[#888780] text-xs">
-            {t.footer.privacy} · {t.footer.terms} · {t.footer.status}
+            <a href="/privacy" className="transition-colors hover:text-[#5BC8EE]">
+              {t.footer.privacy}
+            </a>
+            <span> · </span>
+            <span>{t.footer.terms}</span>
+            <span> · </span>
+            <span>{t.footer.status}</span>
           </p>
         </div>
       </div>

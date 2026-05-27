@@ -164,7 +164,7 @@ export default function FoamChatbot() {
                   {t.chatbot.actions.whatsapp}
                 </a>
                 <a
-                  href="#book"
+                  href="/#book"
                   onClick={() => setIsOpen(false)}
                   className="brand-cta col-span-2 inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-black"
                 >

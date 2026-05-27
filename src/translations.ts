@@ -202,6 +202,38 @@ export const translations = {
       title: "Our ",
       titleAccent: "Partners",
     },
+    privacy: {
+      eyebrow: "Privacy",
+      title: "Privacy Policy",
+      updated: "Last updated: May 27, 2026",
+      items: [
+        {
+          title: "Information we collect",
+          body: "When you request a quote or contact us, we may collect your name, email, phone number, event address, event date, guest count, and details you choose to share.",
+        },
+        {
+          title: "How we use it",
+          body: "We use this information to respond to your request, plan the event setup, confirm availability, and communicate with you about Foam Party Pittsburgh services.",
+        },
+        {
+          title: "Contact options",
+          body: "If you call, text, email, or use WhatsApp, those services may process your message according to their own privacy practices.",
+        },
+        {
+          title: "Cookies and tracking",
+          body: "This site does not need non-essential cookies for the guided chatbot. If analytics, ads, or third-party chat tools are added later, this policy should be updated.",
+        },
+        {
+          title: "Sharing",
+          body: "We do not sell personal information. We may share details only when needed to operate the business, respond to your request, or comply with applicable requirements.",
+        },
+        {
+          title: "Your choices",
+          body: "You can contact us to request an update or removal of information you previously shared, subject to reasonable business and legal needs.",
+        },
+      ],
+      note: "Questions about privacy? Contact us directly and someone from the Foam Party Pittsburgh team will help.",
+    },
     // Footer
     footer: {
       tagline: "Bringing the cleanest, craziest fun to Pittsburgh",
@@ -412,6 +444,38 @@ export const translations = {
       eyebrow: "Confianza local",
       title: "Nuestros ",
       titleAccent: "Partners",
+    },
+    privacy: {
+      eyebrow: "Privacidad",
+      title: "Politica de privacidad",
+      updated: "Ultima actualizacion: 27 de mayo de 2026",
+      items: [
+        {
+          title: "Informacion que recopilamos",
+          body: "Cuando solicitas una cotizacion o nos contactas, podemos recopilar tu nombre, correo, telefono, direccion del evento, fecha, cantidad de invitados y detalles que decidas compartir.",
+        },
+        {
+          title: "Como la usamos",
+          body: "Usamos esta informacion para responder tu solicitud, planear el montaje, confirmar disponibilidad y comunicarnos contigo sobre los servicios de Foam Party Pittsburgh.",
+        },
+        {
+          title: "Opciones de contacto",
+          body: "Si llamas, envias mensaje, correo o usas WhatsApp, esos servicios pueden procesar tu mensaje segun sus propias practicas de privacidad.",
+        },
+        {
+          title: "Cookies y rastreo",
+          body: "Este sitio no necesita cookies no esenciales para el chatbot guiado. Si luego se agregan analytics, anuncios o chats de terceros, esta politica debe actualizarse.",
+        },
+        {
+          title: "Compartir informacion",
+          body: "No vendemos informacion personal. Podemos compartir datos solo cuando sea necesario para operar el negocio, responder tu solicitud o cumplir requisitos aplicables.",
+        },
+        {
+          title: "Tus opciones",
+          body: "Puedes contactarnos para pedir que actualicemos o eliminemos informacion que compartiste, sujeto a necesidades razonables del negocio y requisitos legales.",
+        },
+      ],
+      note: "Tienes preguntas sobre privacidad? Contactanos directo y alguien del equipo de Foam Party Pittsburgh te ayuda.",
     },
     // Footer
     footer: {

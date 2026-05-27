@@ -10,27 +10,36 @@ import BookingForm from './components/BookingForm';
 import EmailSubscribe from './components/EmailSubscribe';
 import ContactCTA from './components/ContactCTA';
 import OurPartners from './components/OurPartners';
+import PrivacyPolicy from './components/PrivacyPolicy';
 import Footer from './components/Footer';
 import SplashIntro from './components/SplashIntro';
 import FoamChatbot from './components/FoamChatbot';
 
 function App() {
+  const isPrivacyPage = window.location.pathname.replace(/\/$/, '') === '/privacy';
+
   return (
     <LanguageProvider>
       <div className="min-h-screen" style={{ background: '#FAFAF7' }}>
-        <SplashIntro />
+        {!isPrivacyPage && <SplashIntro />}
         <Navbar />
         <main>
-          <Hero />
-          <Protocols />
-          <PhotoMarquee />
-          <VideoSection />
-          <Testimonials />
-          <FAQ />
-          <BookingForm />
-          <EmailSubscribe />
-          <ContactCTA />
-          <OurPartners />
+          {isPrivacyPage ? (
+            <PrivacyPolicy />
+          ) : (
+            <>
+              <Hero />
+              <Protocols />
+              <PhotoMarquee />
+              <VideoSection />
+              <Testimonials />
+              <FAQ />
+              <BookingForm />
+              <EmailSubscribe />
+              <ContactCTA />
+              <OurPartners />
+            </>
+          )}
         </main>
         <Footer />
         <FoamChatbot />

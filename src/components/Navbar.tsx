@@ -17,9 +17,9 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
-    { href: '#faq', label: t.nav.faq },
-    { href: '#gallery', label: t.nav.gallery },
-    { href: '#videos', label: t.nav.videos },
+    { href: '/#faq', label: t.nav.faq },
+    { href: '/#gallery', label: t.nav.gallery },
+    { href: '/#videos', label: t.nav.videos },
   ];
 
   return (
@@ -30,7 +30,7 @@ export default function Navbar() {
         <div className="relative mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6">
           {/* Logo */}
           <a
-            href="#"
+            href="/"
             className="flex shrink-0 items-center gap-3"
             aria-label="Foam Party Pittsburgh home"
           >
@@ -48,7 +48,7 @@ export default function Navbar() {
           </a>
 
           <a
-            href="#"
+            href="/"
             className="absolute left-1/2 top-1/2 block -translate-x-1/2 -translate-y-1/2 sm:hidden"
             aria-label="Foam Party Pittsburgh home"
           >
@@ -111,7 +111,7 @@ export default function Navbar() {
             >
               {site.phoneDisplay}
             </a>
-            <Button href="#book" size="sm">
+            <Button href="/#book" size="sm">
               {t.nav.bookNow}
             </Button>
             {/* Language Toggle */}
@@ -192,7 +192,7 @@ export default function Navbar() {
             {site.phoneDisplay}
           </a>
           <a
-            href="#book"
+            href="/#book"
             onClick={() => setMobileOpen(false)}
             className="brand-cta px-8 py-3 rounded-full font-bold text-lg"
           >
