@@ -1,43 +1,52 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { media } from '../data/media';
 import { Volume2, VolumeX } from 'lucide-react';
+import Reveal from './motion/Reveal';
+import Container from './ui/Container';
 
 export default function VideoSection() {
   const { t } = useLanguage();
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRefs = useRef<HTMLVideoElement[]>([]);
   const [isMuted, setIsMuted] = useState(true);
 
   useEffect(() => {
+    const node = sectionRef.current;
+
+    if (!node) return;
+
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (videoRef.current) {
-            if (entry.isIntersecting) {
-              videoRef.current.play().catch(() => {
-                // Autoplay was prevented, user interaction required
-              });
-            } else {
-              videoRef.current.pause();
-            }
+      ([entry]) => {
+        videoRefs.current.forEach((video) => {
+          if (!video) return;
+
+          if (entry.isIntersecting) {
+            video.play().catch(() => undefined);
+          } else {
+            video.pause();
           }
         });
       },
-      {
-        threshold: 0.25,
-      }
+      { threshold: 0.2 }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    observer.observe(node);
 
     return () => observer.disconnect();
   }, []);
 
+  const clips = [
+    { src: media.foamFieldVideo, label: t.video.clipFoam },
+    { src: media.foamWaveVideo, label: t.video.clipWave },
+    { src: media.crowdVideo, label: t.video.clipCrowd },
+  ];
+
   const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
+    const featuredVideo = videoRefs.current[0];
+
+    if (featuredVideo) {
+      featuredVideo.muted = !isMuted;
       setIsMuted(!isMuted);
     }
   };
@@ -46,55 +55,86 @@ export default function VideoSection() {
     <section
       id="videos"
       ref={sectionRef}
-      className="relative w-full overflow-hidden"
+      className="relative overflow-hidden bg-[#11110F] py-24"
     >
-      {/* CLIENT: replace main-video.mp4 with actual video file */}
-      <div className="relative w-full aspect-video bg-gradient-to-br from-[#1A1A18] via-[#2C2C2A] to-[#1A1A18]">
-        <video
-          ref={videoRef}
-          className="absolute inset-0 w-full h-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          onError={(e) => {
-            (e.target as HTMLVideoElement).style.opacity = '0';
-          }}
-        >
-          <source src="/src/assets/main-video.mp4" type="video/mp4" />
-        </video>
-        {/* Placeholder when video doesn't load */}
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#38C9B0]/20 via-[#A78BFA]/20 to-[#F472B6]/20">
-          <div className="text-center">
-            <div className="text-8xl mb-4">🫧</div>
-            <p className="text-white/50 text-sm">Video Placeholder</p>
+      <Container>
+        <div className="grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr]">
+          <Reveal className="text-center lg:text-left">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[3px] text-[#5BC8EE]">
+              {t.video.eyebrow}
+            </p>
+            <h2 className="text-4xl font-black text-white sm:text-5xl">
+              {t.video.title}
+              <span className="text-[#A78BFA]">{t.video.titleAccent}</span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/62 lg:mx-0">
+              {t.video.subtitle}
+            </p>
+          </Reveal>
+
+          <div className="grid gap-4 sm:grid-cols-[1.08fr_0.92fr]">
+            <Reveal variant="scale-in" className="video-card media-lift relative overflow-hidden rounded-lg bg-[#2C2C2A]">
+              <video
+                ref={(node) => {
+                  if (node) videoRefs.current[0] = node;
+                }}
+                className="aspect-[9/16] h-full min-h-[520px] w-full object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              >
+                <source src={media.glowVideo} type="video/mp4" />
+              </video>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <p className="text-xs font-bold uppercase tracking-[2px] text-[#5BC8EE]">
+                  {t.video.glowEyebrow}
+                </p>
+                <h3 className="mt-2 text-2xl font-black text-white">
+                  {t.video.glowTitle}
+                </h3>
+              </div>
+              <button
+                onClick={toggleMute}
+                className="absolute right-4 top-4 rounded-full bg-white/18 p-3 text-white backdrop-blur transition-colors hover:bg-white/28"
+                aria-label="Toggle featured video sound"
+              >
+                {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+              </button>
+            </Reveal>
+
+            <div className="grid gap-4">
+              {clips.map((clip, index) => (
+                <Reveal
+                  key={clip.label}
+                  delay={120 + index * 90}
+                  className="video-card media-lift relative min-h-[164px] overflow-hidden rounded-lg bg-[#2C2C2A]"
+                >
+                  <video
+                    ref={(node) => {
+                      if (node) videoRefs.current[index + 1] = node;
+                    }}
+                    className="h-full min-h-[164px] w-full object-cover"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                  >
+                    <source src={clip.src} type="video/mp4" />
+                  </video>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-black/0" />
+                  <p className="absolute bottom-4 left-4 text-sm font-black uppercase tracking-[2px] text-white">
+                    {clip.label}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-
-      {/* Overlay text */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <h2
-          className="text-white font-black text-5xl sm:text-6xl lg:text-[64px] text-center px-4"
-          style={{ textShadow: '0 2px 20px rgba(0,0,0,0.4)' }}
-        >
-          {t.video.overlay}
-        </h2>
-      </div>
-
-      {/* Mute toggle button */}
-      <button
-        onClick={toggleMute}
-        className="absolute bottom-4 right-4 bg-white/50 backdrop-blur-sm p-3 rounded-full transition-colors hover:bg-white/70"
-        aria-label="Toggle sound"
-      >
-        {isMuted ? (
-          <VolumeX size={20} className="text-white" />
-        ) : (
-          <Volume2 size={20} className="text-white" />
-        )}
-      </button>
+      </Container>
     </section>
   );
 }

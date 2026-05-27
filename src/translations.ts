@@ -6,6 +6,7 @@ export const translations = {
     // Navbar
     nav: {
       protocols: "Protocols",
+      faq: "FAQ",
       gallery: "Gallery",
       videos: "Videos",
       bookNow: "Get Quote",
@@ -19,6 +20,9 @@ export const translations = {
       subtitle: "The ultimate foam party experience for birthdays, festivals, corporate events, and backyard celebrations. Safe. Clean. Unforgettable.",
       bookNow: "Get Quote",
       contactUs: "Contact Us",
+      trustSafe: "Kid-safe foam",
+      trustSetup: "Pro setup",
+      trustEvents: "Any event size",
     },
     // Protocols
     protocols: {
@@ -41,6 +45,8 @@ export const translations = {
     // Photo Marquee
     marquee: {
       eyebrow: "VISUAL LOGS · RECENT EVENTS",
+      title: "Real foam ",
+      titleAccent: "moments",
       event1: "Birthday Party",
       event2: "Corporate Event",
       event3: "Festival",
@@ -55,6 +61,15 @@ export const translations = {
     // Video Section
     video: {
       overlay: "This is what we do",
+      eyebrow: "WATCH THE ENERGY",
+      title: "The page should ",
+      titleAccent: "move like the party",
+      subtitle: "Short vertical clips work best here: they feel real, social, and immediate without forcing phone videos into a wide cinematic crop.",
+      glowEyebrow: "Glow foam",
+      glowTitle: "Night party impact",
+      clipFoam: "Foam blast",
+      clipWave: "Foam wave",
+      clipCrowd: "Crowd energy",
     },
     // Testimonials
     testimonials: {
@@ -148,6 +163,7 @@ export const translations = {
     // Navbar
     nav: {
       protocols: "Protocolos",
+      faq: "Preguntas frecuentes",
       gallery: "Galería",
       videos: "Videos",
       bookNow: "Cotizar",
@@ -161,6 +177,9 @@ export const translations = {
       subtitle: "La experiencia definitiva de fiesta de espuma para cumpleaños, festivales, eventos corporativos y celebraciones en el jardín. Segura. Limpia. Inolvidable.",
       bookNow: "Cotizar Ahora",
       contactUs: "Contáctanos",
+      trustSafe: "Espuma segura",
+      trustSetup: "Instalacion pro",
+      trustEvents: "Eventos de todo tamano",
     },
     // Protocols
     protocols: {
@@ -183,6 +202,8 @@ export const translations = {
     // Photo Marquee
     marquee: {
       eyebrow: "REGISTROS VISUALES · EVENTOS RECIENTES",
+      title: "Momentos reales ",
+      titleAccent: "con espuma",
       event1: "Fiesta de Cumpleaños",
       event2: "Evento Corporativo",
       event3: "Festival",
@@ -197,6 +218,15 @@ export const translations = {
     // Video Section
     video: {
       overlay: "Esto es lo que hacemos",
+      eyebrow: "MIRA LA ENERGIA",
+      title: "La pagina debe ",
+      titleAccent: "moverse como la fiesta",
+      subtitle: "Los clips verticales cortos funcionan mejor aqui: se sienten reales, sociales e inmediatos sin forzar videos de telefono a un recorte horizontal.",
+      glowEyebrow: "Glow foam",
+      glowTitle: "Impacto de noche",
+      clipFoam: "Explosion de espuma",
+      clipWave: "Ola de espuma",
+      clipCrowd: "Energia del grupo",
     },
     // Testimonials
     testimonials: {

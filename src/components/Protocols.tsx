@@ -1,6 +1,8 @@
-import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { Shield, Wrench, PartyPopper } from 'lucide-react';
+import Container from './ui/Container';
+import SectionHeader from './ui/SectionHeader';
+import Stagger from './motion/Stagger';
 
 export default function Protocols() {
   const { t } = useLanguage();
@@ -10,93 +12,73 @@ export default function Protocols() {
       icon: Shield,
       title: t.protocols.card1.title,
       body: t.protocols.card1.body,
-      bgColor: '#E1F7F2',
-      accentColor: '#38C9B0',
+      accentColor: '#5BC8EE',
       number: '01',
     },
     {
       icon: Wrench,
       title: t.protocols.card2.title,
       body: t.protocols.card2.body,
-      bgColor: '#F0EEFF',
-      accentColor: '#A78BFA',
+      accentColor: '#F4CF2F',
       number: '02',
     },
     {
       icon: PartyPopper,
       title: t.protocols.card3.title,
       body: t.protocols.card3.body,
-      bgColor: '#FFF0E8',
-      accentColor: '#F472B6',
+      accentColor: '#F06A16',
       number: '03',
     },
   ];
 
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
-
   return (
     <section id="protocols" className="py-24" style={{ background: '#FAFAF7' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <p className="text-[#A78BFA] text-xs tracking-[3px] font-semibold uppercase mb-4">
-            {t.protocols.eyebrow}
-          </p>
-          <h2 className="text-[#2C2C2A] font-black text-4xl">
-            {t.protocols.title}
-            <span className="text-[#38C9B0]">{t.protocols.titleAccent}</span>
-          </h2>
-        </div>
+      <Container>
+        <SectionHeader
+          eyebrow={t.protocols.eyebrow}
+          title={t.protocols.title}
+          accent={t.protocols.titleAccent}
+          className="mb-16"
+        />
 
-        {/* Cards */}
-        <div className="grid md:grid-cols-3 gap-8">
+        <Stagger className="grid gap-8 md:grid-cols-3">
           {cards.map((card, index) => {
             const Icon = card.icon;
-            const isHovered = hoveredCard === index;
 
             return (
               <div
                 key={index}
-                className="protocol-card relative p-8 rounded-[20px] overflow-hidden cursor-pointer group"
-                style={{ backgroundColor: card.bgColor }}
-                onMouseEnter={() => setHoveredCard(index)}
-                onMouseLeave={() => setHoveredCard(null)}
+                className="protocol-card protocol-card-dark group relative cursor-pointer overflow-hidden rounded-lg border border-white/[0.08] p-8"
               >
-                {/* Background number */}
                 <div
-                  className="absolute top-4 right-4 text-[120px] font-black leading-none select-none"
-                  style={{ color: card.accentColor, opacity: 0.06 }}
+                  className="absolute right-4 top-4 select-none text-[116px] font-black leading-none transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  style={{ color: card.accentColor, opacity: 0.1 }}
                 >
                   {card.number}
                 </div>
 
-                {/* Bubble pop animation */}
-                {isHovered && (
-                  <div
-                    className="absolute top-4 right-4 w-5 h-5 rounded-full bubble-pop"
-                    style={{ backgroundColor: card.accentColor, opacity: 0.8 }}
+                <div
+                  className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-lg border border-white/[0.12] bg-white/[0.06] shadow-[0_16px_36px_rgba(0,0,0,0.2)] transition-transform duration-500 group-hover:-translate-y-1"
+                  style={{ color: card.accentColor }}
+                >
+                  <Icon
+                    size={32}
+                    className="transition-transform duration-500 group-hover:scale-110"
                   />
-                )}
-
-                {/* Icon */}
-                <div className="mb-4">
-                  <Icon size={32} style={{ color: card.accentColor }} />
                 </div>
 
-                {/* Title */}
-                <h3 className="text-[#2C2C2A] font-black text-2xl mb-4">
+                <h3 className="mb-4 text-2xl font-black text-white">
                   {card.title}
                 </h3>
 
-                {/* Body */}
-                <p className="text-[#888780] text-sm leading-[1.7]">
+                <p className="text-sm leading-[1.7] text-white/[0.72]">
                   {card.body}
                 </p>
               </div>
             );
           })}
-        </div>
-      </div>
+        </Stagger>
+      </Container>
     </section>
   );
 }

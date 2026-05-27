@@ -9,11 +9,13 @@ import FAQ from './components/FAQ';
 import BookingForm from './components/BookingForm';
 import EmailSubscribe from './components/EmailSubscribe';
 import Footer from './components/Footer';
+import SplashIntro from './components/SplashIntro';
 
 function App() {
   return (
     <LanguageProvider>
       <div className="min-h-screen" style={{ background: '#FAFAF7' }}>
+        <SplashIntro />
         <Navbar />
         <main>
           <Hero />

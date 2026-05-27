@@ -1,5 +1,7 @@
 import { useLanguage } from '../context/LanguageContext';
 import { Instagram, Facebook } from 'lucide-react';
+import logo from '../assets/logo.svg';
+import { site } from '../data/site';
 
 // TikTok icon as SVG since it's not in lucide-react
 const TikTokIcon = () => (
@@ -29,7 +31,7 @@ export default function Footer() {
           {/* Left column - Logo + tagline */}
           <div>
             <img
-              src="/src/assets/logo.svg"
+              src={logo}
               alt="Foam Party Pittsburgh"
               className="h-9 w-auto mb-4"
             />
@@ -43,7 +45,7 @@ export default function Footer() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-[#888] hover:text-[#38C9B0] transition-colors text-sm"
+                  className="text-[#888] hover:text-[#5BC8EE] transition-colors text-sm"
                 >
                   {link.label}
                 </a>
@@ -51,28 +53,28 @@ export default function Footer() {
             </nav>
             <div className="flex justify-center gap-4">
               <a
-                href="https://www.instagram.com"
+                href={site.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#888] hover:text-[#38C9B0] transition-colors"
+                className="text-[#E1306C] transition-transform duration-300 hover:-translate-y-0.5 hover:text-[#C13584]"
                 aria-label="Instagram"
               >
                 <Instagram size={20} />
               </a>
               <a
-                href="https://www.facebook.com"
+                href={site.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#888] hover:text-[#38C9B0] transition-colors"
+                className="text-[#1877F2] transition-transform duration-300 hover:-translate-y-0.5 hover:text-[#6BAAF7]"
                 aria-label="Facebook"
               >
                 <Facebook size={20} />
               </a>
               <a
-                href="https://www.tiktok.com"
+                href={site.social.tiktok}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#888] hover:text-[#38C9B0] transition-colors"
+                className="text-white drop-shadow-[1px_1px_0_#25F4EE] transition-transform duration-300 hover:-translate-y-0.5"
                 aria-label="TikTok"
               >
                 <TikTokIcon />
@@ -83,16 +85,16 @@ export default function Footer() {
           {/* Right column - Contact */}
           <div className="text-right">
             <a
-              href="tel:4125553626"
-              className="text-white font-bold hover:text-[#38C9B0] transition-colors block mb-2"
+              href={site.phoneHref}
+              className="text-white font-bold hover:text-[#5BC8EE] transition-colors block mb-2"
             >
-              {t.footer.phone}
+              {site.phoneDisplay}
             </a>
             <a
-              href="mailto:hello@foampartypgh.com"
-              className="text-[#888] hover:text-[#38C9B0] transition-colors text-sm"
+              href={`mailto:${site.email}`}
+              className="text-[#888] hover:text-[#5BC8EE] transition-colors text-sm"
             >
-              {t.footer.email}
+              {site.email}
             </a>
             <p className="text-[#888] text-xs mt-4">{t.footer.copyright}</p>
           </div>

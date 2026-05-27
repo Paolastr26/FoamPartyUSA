@@ -4,6 +4,12 @@ import react from '@vitejs/plugin-react';
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
+  assetsInclude: ['**/*.MOV', '**/*.mov', '**/*.HEIC', '**/*.heic', '**/*.JPG', '**/*.JPEG'],
+  server: {
+    watch: {
+      ignored: ['**/*.~tmp', '**/*~tmp*', '**/*.tmp'],
+    },
+  },
   optimizeDeps: {
     exclude: ['lucide-react'],
   },

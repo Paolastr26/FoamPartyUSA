@@ -1,79 +1,105 @@
+import { ArrowRight, Phone, ShieldCheck, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { media } from '../data/media';
+import { site } from '../data/site';
+import Reveal from './motion/Reveal';
+import Button from './ui/Button';
+import Container from './ui/Container';
 
 export default function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden" style={{ background: '#FAFAF7' }}>
-      {/* Background bubble pattern */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2338C9B0' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          backgroundSize: '60px 60px',
-        }}
-      />
+    <section
+      className="relative flex min-h-screen items-center overflow-hidden bg-[#061D2F] bg-cover bg-center"
+      aria-labelledby="hero-title"
+      style={{
+        backgroundImage: `linear-gradient(180deg, rgba(6,29,47,0.64) 0%, rgba(6,29,47,0.44) 42%, rgba(6,29,47,0.34) 100%), url(${media.groupPhoto})`,
+        backgroundPosition: 'center top',
+      }}
+    >
+      <Container className="relative z-10 py-20 pt-32">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.06fr_0.94fr] lg:gap-10">
+          <div className="text-center lg:text-left">
+            <Reveal className="mb-6 inline-flex">
+              <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#5BC8EE] bg-[#061D2F]/60 px-4 py-2 text-sm font-black tracking-wide text-[#BDEEFF] shadow-[0_10px_30px_rgba(91,200,238,0.18)] backdrop-blur">
+                <Sparkles size={16} className="text-[#F4CF2F]" fill="#F4CF2F" />
+                {site.established} - {site.location}
+              </span>
+            </Reveal>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 pt-32 w-full">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
-          {/* Left content */}
-          <div className="w-full lg:w-[55%] text-center lg:text-left">
-            {/* Badge */}
-            <div className="inline-block mb-6">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-[#A78BFA] text-[#A78BFA] text-sm font-semibold tracking-wide">
-                {t.hero.badge}
-              </span>
-            </div>
-
-            {/* Headline */}
-            <h1 className="mb-6">
-              <span className="block text-[#2C2C2A] font-black text-5xl sm:text-6xl lg:text-[80px] leading-tight">
-                {t.hero.welcome}
-              </span>
-              <span className="block gradient-text font-black text-5xl sm:text-6xl lg:text-[80px] leading-tight mt-1">
-                {t.hero.title}
-              </span>
+            <h1 id="hero-title" className="mb-6">
+              <Reveal as="span" className="block" delay={80}>
+                <span className="block text-5xl font-black leading-tight text-white drop-shadow-[0_8px_28px_rgba(0,0,0,0.35)] sm:text-6xl lg:text-[76px]">
+                  {t.hero.welcome}
+                </span>
+              </Reveal>
+              <Reveal as="span" className="mt-1 block" delay={170}>
+                <span className="gradient-text block text-5xl font-black leading-tight sm:text-6xl lg:text-[76px]">
+                  {t.hero.title}
+                </span>
+              </Reveal>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-[#888780] text-base leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
-              {t.hero.subtitle}
-            </p>
+            <Reveal delay={260}>
+              <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-white/[0.82] drop-shadow-[0_4px_18px_rgba(0,0,0,0.34)] lg:mx-0">
+                {t.hero.subtitle}
+              </p>
+            </Reveal>
 
-            {/* Buttons */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
-              <a
-                href="#book"
-                className="btn-teal bg-[#38C9B0] text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg"
-              >
-                {t.hero.bookNow}
-              </a>
-              <a
-                href="#contact"
-                className="btn-outline border-2 border-[#38C9B0] text-[#38C9B0] px-8 py-4 rounded-full font-bold text-lg"
-              >
-                {t.hero.contactUs}
-              </a>
-            </div>
+            <Reveal delay={340}>
+              <div className="flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
+                <Button href="#book" size="lg">
+                  {t.hero.bookNow}
+                  <ArrowRight size={20} />
+                </Button>
+                <Button
+                  href={site.phoneHref}
+                  variant="outline"
+                  size="lg"
+                  className="hero-contact-button"
+                >
+                  <Phone size={19} />
+                  {t.hero.contactUs}
+                </Button>
+              </div>
+            </Reveal>
+
+            <Reveal delay={430}>
+              <div className="mt-8 grid gap-3 text-left sm:grid-cols-3">
+                {[
+                  t.hero.trustSafe,
+                  t.hero.trustSetup,
+                  t.hero.trustEvents,
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-2 rounded-lg border border-white/[0.18] bg-[#061D2F]/[0.54] px-3 py-3 text-sm font-bold text-white shadow-sm backdrop-blur"
+                  >
+                    <ShieldCheck size={18} className="shrink-0 text-[#007FA3]" />
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
 
-          {/* Right content - Blob with video */}
-          <div className="w-full lg:w-[45%] flex items-center justify-center">
+          <Reveal delay={220} variant="scale-in" className="flex justify-center lg:justify-end">
             <div
               className="relative blob-animate-breathe"
               style={{
-                width: 'clamp(280px, 80vw, 500px)',
-                height: 'clamp(280px, 80vw, 500px)',
+                width: 'clamp(290px, 78vw, 500px)',
+                height: 'clamp(360px, 84vw, 620px)',
               }}
             >
-              {/* Animated blob border */}
               <svg
-                viewBox="0 0 500 500"
-                className="absolute inset-0 w-full h-full blob-animate-border"
+                viewBox="0 0 500 620"
+                className="absolute inset-0 h-full w-full text-[#5BC8EE]"
                 style={{ overflow: 'visible' }}
+                aria-hidden="true"
               >
                 <path
-                  d="M250,50 C380,50 450,150 450,250 C450,380 350,470 250,450 C150,430 80,380 50,250 C30,150 120,50 250,50"
+                  d="M255,40 C395,45 470,165 452,306 C438,445 348,590 218,566 C88,543 35,422 55,283 C74,150 120,36 255,40"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="4"
@@ -81,48 +107,43 @@ export default function Hero() {
                 />
               </svg>
 
-              {/* Clip path for blob shape */}
-              <svg className="absolute inset-0 w-full h-full">
+              <svg className="absolute inset-0 h-full w-full" aria-hidden="true">
                 <defs>
-                  <clipPath id="heroBlobClip">
-                    <path d="M250,50 C380,50 450,150 450,250 C450,380 350,470 250,450 C150,430 80,380 50,250 C30,150 120,50 250,50" />
+                  <clipPath id="heroBlobClip" clipPathUnits="objectBoundingBox">
+                    <path d="M0.51,0.065 C0.79,0.073 0.94,0.266 0.904,0.494 C0.876,0.718 0.696,0.952 0.436,0.913 C0.176,0.876 0.07,0.681 0.11,0.456 C0.148,0.242 0.24,0.058 0.51,0.065" />
                   </clipPath>
                 </defs>
               </svg>
 
-              {/* Video inside blob */}
-              {/* CLIENT: replace /src/assets/hero-video.mp4 with actual video file */}
               <div
-                className="absolute inset-0 rounded-[50%] overflow-hidden"
-                style={{
-                  clipPath: 'url(#heroBlobClip)',
-                }}
+                className="absolute inset-3 overflow-hidden bg-[#E1F7F2]"
+                style={{ clipPath: 'url(#heroBlobClip)' }}
               >
-                {/* CLIENT: replace hero-video.mp4 with actual video file */}
-                <div className="w-full h-full bg-gradient-to-br from-[#E1F7F2] via-[#F0EEFF] to-[#FFF0E8] flex items-center justify-center">
-                  <video
-                    className="absolute inset-0 w-full h-full object-cover opacity-0"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    onError={(e) => {
-                      (e.target as HTMLVideoElement).style.opacity = '0';
-                    }}
-                  >
-                    <source src="/src/assets/hero-video.mp4" type="video/mp4" />
-                  </video>
-                  {/* Placeholder gradient */}
-                  <div className="flex flex-col items-center gap-4">
-                    <div className="text-5xl">🫧</div>
-                    <span className="text-[#888780] text-sm font-medium">Video Placeholder</span>
-                  </div>
-                </div>
+                <video
+                  className="h-full w-full object-cover"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  poster={media.groupPhoto}
+                >
+                  <source src={media.heroVideo} type="video/mp4" />
+                </video>
+              </div>
+
+              <div className="absolute bottom-6 left-2 rounded-lg bg-white/90 px-4 py-3 shadow-xl backdrop-blur">
+                <p className="text-xs font-bold uppercase tracking-[2px] text-[#007FA3]">
+                  Real event clip
+                </p>
+                <p className="text-sm font-black text-[#2C2C2A]">
+                  Foam + music + motion
+                </p>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

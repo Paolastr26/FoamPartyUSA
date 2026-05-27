@@ -1,6 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { Menu, X, Instagram, Facebook } from 'lucide-react';
+import logo from '../assets/img/Logo.png';
+import titleLogo from '../assets/img/foamPartyTextLogo.png';
+import { site } from '../data/site';
+import Button from './ui/Button';
 
 const TikTokIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
@@ -10,40 +14,48 @@ const TikTokIcon = () => (
 
 export default function Navbar() {
   const { lang, setLang, t } = useLanguage();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   const navLinks = [
-    { href: '#protocols', label: t.nav.protocols },
+    { href: '#faq', label: t.nav.faq },
     { href: '#gallery', label: t.nav.gallery },
     { href: '#videos', label: t.nav.videos },
-    { href: '#book', label: t.nav.bookNow },
   ];
 
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'navbar-scrolled py-3'
-            : 'bg-transparent py-5'
-        }`}
+        className="navbar-solid fixed left-0 right-0 top-0 z-50 py-3 transition-all duration-300"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6">
           {/* Logo */}
-          <a href="#" className="shrink-0">
+          <a
+            href="#"
+            className="flex shrink-0 items-center gap-3"
+            aria-label="Foam Party Pittsburgh home"
+          >
             <img
-              src="/src/assets/logo.svg"
-              alt="Foam Party Pittsburgh"
-              className="h-12 w-auto"
+              src={logo}
+              alt=""
+              className="h-14 w-16 object-contain mix-blend-multiply sm:h-16 sm:w-[72px]"
+              aria-hidden="true"
+            />
+            <img
+              src={titleLogo}
+              alt="Foam Party PGH"
+              className="hidden h-12 w-[190px] object-contain object-left mix-blend-multiply sm:block lg:h-14 lg:w-[220px]"
+            />
+          </a>
+
+          <a
+            href="#"
+            className="absolute left-1/2 top-1/2 block -translate-x-1/2 -translate-y-1/2 sm:hidden"
+            aria-label="Foam Party Pittsburgh home"
+          >
+            <img
+              src={titleLogo}
+              alt="Foam Party PGH"
+              className="h-10 w-[170px] object-contain mix-blend-multiply"
             />
           </a>
 
@@ -53,7 +65,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-[#2C2C2A] hover:text-[#38C9B0] transition-colors font-medium"
+                className="text-[#2C2C2A] hover:text-[#007FA3] transition-colors font-medium"
               >
                 {link.label}
               </a>
@@ -65,28 +77,28 @@ export default function Navbar() {
             {/* Social Icons */}
             <div className="flex items-center gap-3 mr-4 border-r border-[#2C2C2A]/10 pr-4">
               <a
-                href="https://www.instagram.com"
+                href={site.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#2C2C2A] hover:text-[#E1306C] transition-colors"
+                className="text-[#E1306C] transition-transform duration-300 hover:-translate-y-0.5 hover:text-[#C13584]"
                 aria-label="Instagram"
               >
                 <Instagram size={20} />
               </a>
               <a
-                href="https://www.facebook.com"
+                href={site.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#2C2C2A] hover:text-[#1877F2] transition-colors"
+                className="text-[#1877F2] transition-transform duration-300 hover:-translate-y-0.5 hover:text-[#0B5FCC]"
                 aria-label="Facebook"
               >
                 <Facebook size={20} />
               </a>
               <a
-                href="https://www.tiktok.com"
+                href={site.social.tiktok}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#2C2C2A] hover:text-[#000] transition-colors"
+                className="text-[#111111] drop-shadow-[1px_1px_0_#25F4EE] transition-transform duration-300 hover:-translate-y-0.5"
                 aria-label="TikTok"
               >
                 <TikTokIcon />
@@ -94,27 +106,24 @@ export default function Navbar() {
             </div>
 
             <a
-              href="tel:4125553626"
-              className="text-[#2C2C2A] font-bold hover:text-[#38C9B0] transition-colors"
+              href={site.phoneHref}
+              className="text-[#2C2C2A] font-bold hover:text-[#007FA3] transition-colors"
             >
-              {t.nav.phone}
+              {site.phoneDisplay}
             </a>
-            <a
-              href="#book"
-              className="bg-[#38C9B0] text-white px-6 py-2 rounded-full font-bold hover:bg-[#2fb39c] transition-colors shadow-sm"
-            >
+            <Button href="#book" size="sm">
               {t.nav.bookNow}
-            </a>
+            </Button>
             {/* Language Toggle */}
             <button
               onClick={() => setLang(lang === 'en' ? 'es' : 'en')}
               className="text-sm font-medium"
             >
-              <span className={lang === 'en' ? 'text-[#38C9B0]' : 'text-[#888780]'}>
+              <span className={lang === 'en' ? 'text-[#007FA3]' : 'text-[#888780]'}>
                 EN
               </span>
               <span className="text-[#888780] mx-1">|</span>
-              <span className={lang === 'es' ? 'text-[#38C9B0]' : 'text-[#888780]'}>
+              <span className={lang === 'es' ? 'text-[#007FA3]' : 'text-[#888780]'}>
                 ES
               </span>
             </button>
@@ -124,6 +133,8 @@ export default function Navbar() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="md:hidden p-2"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -132,32 +143,32 @@ export default function Navbar() {
 
       {/* Mobile Menu Overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center gap-8">
+        <div className="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center gap-8 animate-fade-in">
           {/* Mobile Social Icons */}
           <div className="flex items-center gap-6 mb-4">
             <a
-              href="https://www.instagram.com"
+              href={site.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#2C2C2A] hover:text-[#E1306C] transition-colors"
+              className="text-[#E1306C] transition-transform duration-300 hover:-translate-y-0.5 hover:text-[#C13584]"
               aria-label="Instagram"
             >
               <Instagram size={28} />
             </a>
             <a
-              href="https://www.facebook.com"
+              href={site.social.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#2C2C2A] hover:text-[#1877F2] transition-colors"
+              className="text-[#1877F2] transition-transform duration-300 hover:-translate-y-0.5 hover:text-[#0B5FCC]"
               aria-label="Facebook"
             >
               <Facebook size={28} />
             </a>
             <a
-              href="https://www.tiktok.com"
+              href={site.social.tiktok}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#2C2C2A] hover:text-[#000] transition-colors"
+              className="text-[#111111] drop-shadow-[1px_1px_0_#25F4EE] transition-transform duration-300 hover:-translate-y-0.5"
               aria-label="TikTok"
             >
               <TikTokIcon />
@@ -169,21 +180,21 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="text-2xl font-bold text-[#2C2C2A] hover:text-[#38C9B0] transition-colors"
+              className="text-2xl font-bold text-[#2C2C2A] hover:text-[#007FA3] transition-colors"
             >
               {link.label}
             </a>
           ))}
           <a
-            href="tel:4125553626"
+            href={site.phoneHref}
             className="text-xl font-bold text-[#2C2C2A]"
           >
-            {t.nav.phone}
+            {site.phoneDisplay}
           </a>
           <a
             href="#book"
             onClick={() => setMobileOpen(false)}
-            className="bg-[#38C9B0] text-white px-8 py-3 rounded-full font-bold text-lg"
+            className="brand-cta px-8 py-3 rounded-full font-bold text-lg"
           >
             {t.nav.bookNow}
           </a>
@@ -191,11 +202,11 @@ export default function Navbar() {
             onClick={() => setLang(lang === 'en' ? 'es' : 'en')}
             className="text-lg font-medium"
           >
-            <span className={lang === 'en' ? 'text-[#38C9B0]' : 'text-[#888780]'}>
+            <span className={lang === 'en' ? 'text-[#007FA3]' : 'text-[#888780]'}>
               EN
             </span>
             <span className="text-[#888780] mx-2">|</span>
-            <span className={lang === 'es' ? 'text-[#38C9B0]' : 'text-[#888780]'}>
+            <span className={lang === 'es' ? 'text-[#007FA3]' : 'text-[#888780]'}>
               ES
             </span>
           </button>
