@@ -1,0 +1,69 @@
+import { useLanguage } from '../context/LanguageContext';
+import apcaLogo from '../assets/partners/apca-logo.png';
+import drcLogo from '../assets/partners/drc-printing.jpeg';
+import nacaLogo from '../assets/partners/naca-mid-atlantic.png';
+import Stagger from './motion/Stagger';
+import Container from './ui/Container';
+import SectionHeader from './ui/SectionHeader';
+
+const partners = [
+  {
+    name: 'DRC Printing',
+    logo: drcLogo,
+    href: 'https://www.drcprint.com',
+  },
+  {
+    name: 'APCA',
+    logo: apcaLogo,
+  },
+  {
+    name: 'NACA Mid Atlantic',
+    logo: nacaLogo,
+  },
+];
+
+export default function OurPartners() {
+  const { t } = useLanguage();
+
+  return (
+    <section id="partners" className="bg-[#FAFAF7] py-20">
+      <Container>
+        <SectionHeader
+          eyebrow={t.partners.eyebrow}
+          title={t.partners.title}
+          accent={t.partners.titleAccent}
+          className="mb-12"
+        />
+
+        <Stagger className="grid gap-4 sm:grid-cols-3">
+          {partners.map((partner) => {
+            const content = (
+              <div className="partner-logo-card flex h-32 items-center justify-center rounded-lg border border-white/[0.08] bg-[#111A22] p-6 shadow-[0_18px_48px_rgba(6,29,47,0.16)]">
+                <img
+                  src={partner.logo}
+                  alt={`${partner.name} logo`}
+                  className="max-h-20 max-w-full object-contain"
+                  loading="lazy"
+                />
+              </div>
+            );
+
+            return partner.href ? (
+              <a
+                key={partner.name}
+                href={partner.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={partner.name}
+              >
+                {content}
+              </a>
+            ) : (
+              <div key={partner.name}>{content}</div>
+            );
+          })}
+        </Stagger>
+      </Container>
+    </section>
+  );
+}

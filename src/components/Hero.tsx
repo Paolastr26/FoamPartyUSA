@@ -1,4 +1,4 @@
-import { ArrowRight, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { media } from '../data/media';
 import { site } from '../data/site';
@@ -8,6 +8,11 @@ import Container from './ui/Container';
 
 export default function Hero() {
   const { t } = useLanguage();
+  const trustItems = [
+    { label: t.hero.trustSafe, color: '#5BC8EE' },
+    { label: t.hero.trustSetup, color: '#F4CF2F' },
+    { label: t.hero.trustEvents, color: '#F06A16' },
+  ];
 
   return (
     <section
@@ -66,19 +71,18 @@ export default function Hero() {
             </Reveal>
 
             <Reveal delay={430}>
-              <div className="mt-8 grid gap-3 text-left sm:grid-cols-3">
-                {[
-                  t.hero.trustSafe,
-                  t.hero.trustSetup,
-                  t.hero.trustEvents,
-                ].map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-center gap-2 rounded-lg border border-white/[0.18] bg-[#061D2F]/[0.54] px-3 py-3 text-sm font-bold text-white shadow-sm backdrop-blur"
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start">
+                {trustItems.map((item) => (
+                  <span
+                    key={item.label}
+                    className="inline-flex items-center gap-2 text-sm font-extrabold text-white/[0.82] drop-shadow-[0_3px_12px_rgba(0,0,0,0.32)]"
                   >
-                    <ShieldCheck size={18} className="shrink-0 text-[#007FA3]" />
-                    {item}
-                  </div>
+                    <span
+                      className="h-2 w-2 rounded-full shadow-[0_0_18px_currentColor]"
+                      style={{ backgroundColor: item.color, color: item.color }}
+                    />
+                    {item.label}
+                  </span>
                 ))}
               </div>
             </Reveal>

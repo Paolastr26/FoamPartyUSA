@@ -38,7 +38,7 @@ export default function VideoSection() {
 
   const clips = [
     { src: media.foamFieldVideo, label: t.video.clipFoam },
-    { src: media.foamWaveVideo, label: t.video.clipWave },
+    { src: media.streetFoamVideo, label: t.video.clipStreet },
     { src: media.crowdVideo, label: t.video.clipCrowd },
   ];
 

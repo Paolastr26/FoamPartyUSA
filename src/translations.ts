@@ -68,6 +68,7 @@ export const translations = {
       glowEyebrow: "Glow foam",
       glowTitle: "Night party impact",
       clipFoam: "Foam blast",
+      clipStreet: "Street foam",
       clipWave: "Foam wave",
       clipCrowd: "Crowd energy",
     },
@@ -154,6 +155,11 @@ export const translations = {
       button: "Contact Us",
       note: "Contact me directly or someone from my team.",
     },
+    partners: {
+      eyebrow: "Trusted by the community",
+      title: "Our ",
+      titleAccent: "Partners",
+    },
     // Footer
     footer: {
       tagline: "Bringing the cleanest, craziest fun to Pittsburgh",
@@ -231,6 +237,7 @@ export const translations = {
       glowEyebrow: "Glow foam",
       glowTitle: "Impacto de noche",
       clipFoam: "Explosion de espuma",
+      clipStreet: "Espuma en la calle",
       clipWave: "Ola de espuma",
       clipCrowd: "Energia del grupo",
     },
@@ -316,6 +323,11 @@ export const translations = {
       title: "¿Quieres hablar sobre tu evento?",
       button: "Contáctanos",
       note: "Contacta directo conmigo o alguien de mi equipo.",
+    },
+    partners: {
+      eyebrow: "Confianza local",
+      title: "Nuestros ",
+      titleAccent: "Partners",
     },
     // Footer
     footer: {
