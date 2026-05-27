@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { Menu, X, Instagram, Facebook } from 'lucide-react';
-import logo from '../assets/img/Logo.png';
-import titleLogo from '../assets/img/foamPartyTextLogo.png';
+import logo from '../assets/img/Logo-transparent.png';
+import titleLogo from '../assets/img/foamPartyTextLogo-transparent.png';
 import { site } from '../data/site';
 import Button from './ui/Button';
 
@@ -37,13 +37,13 @@ export default function Navbar() {
             <img
               src={logo}
               alt=""
-              className="h-14 w-16 object-contain mix-blend-multiply sm:h-16 sm:w-[72px]"
+              className="h-14 w-16 object-contain sm:h-16 sm:w-[72px]"
               aria-hidden="true"
             />
             <img
               src={titleLogo}
               alt="Foam Party PGH"
-              className="hidden h-12 w-[190px] object-contain object-left mix-blend-multiply sm:block lg:h-14 lg:w-[220px]"
+              className="hidden h-12 w-[190px] object-contain object-left sm:block lg:h-14 lg:w-[220px]"
             />
           </a>
 
@@ -55,7 +55,7 @@ export default function Navbar() {
             <img
               src={titleLogo}
               alt="Foam Party PGH"
-              className="h-10 w-[170px] object-contain mix-blend-multiply"
+              className="h-10 w-[170px] object-contain"
             />
           </a>
 

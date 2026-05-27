@@ -1,6 +1,7 @@
 import { useLanguage } from '../context/LanguageContext';
 import { Instagram, Facebook } from 'lucide-react';
-import logo from '../assets/logo.svg';
+import penguinLogo from '../assets/img/Logo-transparent.png';
+import titleLogo from '../assets/img/foamPartyTextLogo-transparent.png';
 import { site } from '../data/site';
 
 // TikTok icon as SVG since it's not in lucide-react
@@ -30,11 +31,23 @@ export default function Footer() {
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           {/* Left column - Logo + tagline */}
           <div>
-            <img
-              src={logo}
-              alt="Foam Party Pittsburgh"
-              className="h-9 w-auto mb-4"
-            />
+            <a
+              href="/"
+              className="mb-4 inline-flex items-center gap-3"
+              aria-label="Foam Party Pittsburgh home"
+            >
+              <img
+                src={penguinLogo}
+                alt=""
+                className="h-14 w-16 object-contain drop-shadow-[0_10px_18px_rgba(91,200,238,0.22)]"
+                aria-hidden="true"
+              />
+              <img
+                src={titleLogo}
+                alt="Foam Party PGH"
+                className="h-11 w-[160px] object-contain object-left drop-shadow-[0_10px_18px_rgba(91,200,238,0.18)] sm:w-[190px]"
+              />
+            </a>
             <p className="text-[#888] text-sm">{t.footer.tagline}</p>
           </div>
 

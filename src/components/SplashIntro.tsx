@@ -1,5 +1,5 @@
 import { CSSProperties, useEffect, useState } from 'react';
-import logo from '../assets/img/Logo.png';
+import logo from '../assets/img/Logo-transparent.png';
 
 export default function SplashIntro() {
   const [isVisible, setIsVisible] = useState(true);

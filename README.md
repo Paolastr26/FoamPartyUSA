@@ -1,3 +1,3 @@
-# FoamPartyUSA
+# Foam Party Pittsburgh
 
-[![Open in Bolt](https://bolt.new/static/open-in-bolt.svg)](https://bolt.new/~/sb1-32ajyzyt)
+Landing page for Foam Party Pittsburgh, built with Vite, React, TypeScript, and Tailwind CSS.

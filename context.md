@@ -10,7 +10,7 @@ Foam Party Pittsburgh es una web comercial para vender y recibir solicitudes de 
 
 ## Estado actual
 
-El proyecto local viene clonado/exportado desde Bolt y está construido con:
+El proyecto local está construido con:
 
 - Vite
 - React
@@ -52,7 +52,7 @@ Puntos importantes que aparecen en el sitio actual y conviene conservar o mejora
 
 ## Meta de esta versión
 
-Convertir la página clonada desde Bolt en una landing más pulida, rápida, creíble y emocional. La página debe sentirse como una marca real, no como un template.
+Convertir la base inicial del proyecto en una landing más pulida, rápida, creíble y emocional. La página debe sentirse como una marca real, no como un template.
 
 Prioridades:
 

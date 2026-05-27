@@ -8,7 +8,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import logo from '../assets/img/Logo.png';
+import logo from '../assets/img/Logo-transparent.png';
 import { useLanguage } from '../context/LanguageContext';
 import { site } from '../data/site';
 
