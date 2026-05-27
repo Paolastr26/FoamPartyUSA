@@ -155,6 +155,48 @@ export const translations = {
       button: "Contact Us",
       note: "Contact me directly or someone from my team.",
     },
+    chatbot: {
+      panelLabel: "Foam Party quick help",
+      openLabel: "Open Foam Party chat",
+      closeLabel: "Close Foam Party chat",
+      closeButton: "Close",
+      bubbleLabel: "Need help?",
+      eyebrow: "Foam helper",
+      title: "Ask the Penguin",
+      replyHint: "Quick answers, then direct contact.",
+      intro: "Hi! I can help with quick foam party questions. For event details or availability, contact the team directly.",
+      topics: {
+        safety: {
+          label: "Is the foam safe?",
+          answer: "Yes. The foam is made for kid-friendly events, and the setup is planned around a clean, supervised party area.",
+        },
+        setup: {
+          label: "What do you bring?",
+          answer: "The team brings the foam equipment, handles the setup, and keeps the foam flowing so you can focus on the party.",
+        },
+        space: {
+          label: "How much space do I need?",
+          answer: "A backyard, driveway, or open event area can work well. Share your event location and guest count so the team can confirm the best setup.",
+        },
+        waterPower: {
+          label: "Do I need water or power?",
+          answer: "A nearby water source and power outlet usually help. If you are unsure, send the event details and the team can guide you.",
+        },
+        weather: {
+          label: "What if it rains?",
+          answer: "Light rain can still be fun, but severe weather or lightning may require rescheduling for everyone's safety.",
+        },
+        booking: {
+          label: "How do I book?",
+          answer: "Use the quote form or contact the team directly with your date, location, event type, and estimated guest count.",
+        },
+      },
+      actions: {
+        call: "Call",
+        whatsapp: "WhatsApp",
+        quote: "Go to quote form",
+      },
+    },
     partners: {
       eyebrow: "Trusted by the community",
       title: "Our ",
@@ -323,6 +365,48 @@ export const translations = {
       title: "¿Quieres hablar sobre tu evento?",
       button: "Contáctanos",
       note: "Contacta directo conmigo o alguien de mi equipo.",
+    },
+    chatbot: {
+      panelLabel: "Ayuda rapida de Foam Party",
+      openLabel: "Abrir chat de Foam Party",
+      closeLabel: "Cerrar chat de Foam Party",
+      closeButton: "Cerrar",
+      bubbleLabel: "Tienes dudas?",
+      eyebrow: "Asistente foam",
+      title: "Preguntale al pinguino",
+      replyHint: "Respuestas rapidas y contacto directo.",
+      intro: "Hola! Te ayudo con preguntas rapidas sobre la fiesta de espuma. Para detalles del evento o disponibilidad, contacta directo al equipo.",
+      topics: {
+        safety: {
+          label: "La espuma es segura?",
+          answer: "Si. La espuma esta pensada para eventos familiares y el montaje se organiza en un area limpia y supervisada.",
+        },
+        setup: {
+          label: "Que llevan ustedes?",
+          answer: "El equipo lleva la maquina de espuma, hace la instalacion y mantiene la espuma activa para que tu solo disfrutes la fiesta.",
+        },
+        space: {
+          label: "Cuanto espacio necesito?",
+          answer: "Un patio, driveway o area abierta puede funcionar muy bien. Comparte la ubicacion y cantidad de invitados para confirmar el mejor montaje.",
+        },
+        waterPower: {
+          label: "Necesito agua o luz?",
+          answer: "Normalmente ayuda tener una toma de agua y un outlet cerca. Si no estas seguro, envia los detalles y el equipo te orienta.",
+        },
+        weather: {
+          label: "Que pasa si llueve?",
+          answer: "Una lluvia ligera puede seguir siendo divertida, pero clima severo o rayos pueden requerir reprogramar por seguridad.",
+        },
+        booking: {
+          label: "Como reservo?",
+          answer: "Usa el formulario de cotizacion o contacta directo con la fecha, ubicacion, tipo de evento y cantidad estimada de invitados.",
+        },
+      },
+      actions: {
+        call: "Llamar",
+        whatsapp: "WhatsApp",
+        quote: "Ir al formulario",
+      },
     },
     partners: {
       eyebrow: "Confianza local",

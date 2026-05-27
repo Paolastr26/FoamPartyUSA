@@ -12,6 +12,7 @@ import ContactCTA from './components/ContactCTA';
 import OurPartners from './components/OurPartners';
 import Footer from './components/Footer';
 import SplashIntro from './components/SplashIntro';
+import FoamChatbot from './components/FoamChatbot';
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
           <OurPartners />
         </main>
         <Footer />
+        <FoamChatbot />
       </div>
     </LanguageProvider>
   );

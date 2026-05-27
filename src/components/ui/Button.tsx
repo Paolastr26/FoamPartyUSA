@@ -56,7 +56,10 @@ export default function Button(props: ButtonProps) {
     .join(' ');
 
   if ('href' in props && props.href) {
-    const { children: _children, className: _className, variant: _variant, size: _size, ...anchorProps } = props;
+    const anchorProps = { ...props };
+    delete anchorProps.className;
+    delete anchorProps.variant;
+    delete anchorProps.size;
 
     return (
       <a {...anchorProps} className={buttonClassName}>
@@ -66,7 +69,11 @@ export default function Button(props: ButtonProps) {
   }
 
   const buttonOnlyProps = props as ButtonAsButton;
-  const { children: _children, className: _className, variant: _variant, size: _size, href: _href, ...buttonProps } = buttonOnlyProps;
+  const buttonProps = { ...buttonOnlyProps };
+  delete buttonProps.className;
+  delete buttonProps.variant;
+  delete buttonProps.size;
+  delete buttonProps.href;
 
   return (
     <button {...buttonProps} className={buttonClassName}>
