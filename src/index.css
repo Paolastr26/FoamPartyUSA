@@ -205,25 +205,55 @@ body {
   background: rgba(244, 207, 47, 0.22);
 }
 
-.hero-contact-button {
-  border-color: rgba(255, 255, 255, 0.78);
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(91, 200, 238, 0.12));
-  color: #ffffff;
+.subscribe-contact-button {
+  border: 2px solid rgba(91, 200, 238, 0.72);
+  background: rgba(255, 255, 255, 0.05);
+  color: #dff8ff;
   box-shadow:
-    0 12px 34px rgba(0, 0, 0, 0.2),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
+    0 14px 34px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
 }
 
-.hero-contact-button:hover {
-  border-color: rgba(91, 200, 238, 0.95);
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(91, 200, 238, 0.2));
+.subscribe-contact-button:hover {
+  border-color: var(--foam-gold);
+  background: rgba(91, 200, 238, 0.12);
   color: #ffffff;
   box-shadow:
-    0 16px 42px rgba(0, 0, 0, 0.24),
-    0 0 0 4px rgba(91, 200, 238, 0.12);
+    0 18px 42px rgba(0, 0, 0, 0.22),
+    0 0 0 4px rgba(244, 207, 47, 0.1);
+}
+
+.contact-cta-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, #0b1218 0%, #111a22 100%);
+}
+
+.contact-cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(91, 200, 238, 0.5), rgba(244, 207, 47, 0.36), transparent);
+}
+
+.contact-cta-section::after {
+  content: '';
+  position: absolute;
+  inset: 12% auto auto 50%;
+  width: min(520px, 80vw);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(91, 200, 238, 0.13), transparent 64%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.contact-cta-section > * {
+  position: relative;
+  z-index: 1;
 }
 
 @keyframes brandGradientFlow {

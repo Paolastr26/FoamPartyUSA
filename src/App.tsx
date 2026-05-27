@@ -8,6 +8,7 @@ import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
 import BookingForm from './components/BookingForm';
 import EmailSubscribe from './components/EmailSubscribe';
+import ContactCTA from './components/ContactCTA';
 import Footer from './components/Footer';
 import SplashIntro from './components/SplashIntro';
 
@@ -26,6 +27,7 @@ function App() {
           <FAQ />
           <BookingForm />
           <EmailSubscribe />
+          <ContactCTA />
         </main>
         <Footer />
       </div>

@@ -148,6 +148,12 @@ export const translations = {
       success: "You're in! 🫧",
       disclaimer: "No spam. Unsubscribe anytime.",
     },
+    contactCta: {
+      eyebrow: "Direct contact",
+      title: "Want to talk through your event?",
+      button: "Contact Us",
+      note: "Contact me directly or someone from my team.",
+    },
     // Footer
     footer: {
       tagline: "Bringing the cleanest, craziest fun to Pittsburgh",
@@ -304,6 +310,12 @@ export const translations = {
       button: "Suscribirse",
       success: "¡Estás dentro! 🫧",
       disclaimer: "Sin spam. Cancela cuando quieras.",
+    },
+    contactCta: {
+      eyebrow: "Contacto directo",
+      title: "¿Quieres hablar sobre tu evento?",
+      button: "Contáctanos",
+      note: "Contacta directo conmigo o alguien de mi equipo.",
     },
     // Footer
     footer: {
