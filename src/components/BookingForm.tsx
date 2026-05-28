@@ -1,13 +1,11 @@
 import { ChangeEvent, CSSProperties, FormEvent, useEffect, useState } from 'react';
 import { Calendar, Mail, MapPin, Phone, Send, Users } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { hubspot } from '../data/hubspot';
 import { site } from '../data/site';
+import { submitHubSpotForm } from '../utils/hubspotForms';
 import Reveal from './motion/Reveal';
 import Container from './ui/Container';
-
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID ?? '';
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID ?? '';
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY ?? '';
 
 interface FormData {
   fullName: string;
@@ -56,20 +54,19 @@ export default function BookingForm() {
     setFormState({ ...formState, [e.target.name]: e.target.value });
   };
 
-  const payload = {
-    to_name: formState.fullName,
-    from_name: formState.fullName,
-    from_email: formState.email,
-    phone: formState.phone,
-    guests: formState.guests,
-    address: formState.address,
-    date: formState.date,
-    time: formState.time,
-    water_access: formState.waterAccess,
-    power_grid: formState.powerGrid,
-    terrain: formState.terrain,
-    details: formState.details,
-  };
+  const [firstName, ...lastNameParts] = formState.fullName.trim().split(/\s+/);
+  const lastName = lastNameParts.join(' ');
+
+  const eventSummary = [
+    `Guests: ${formState.guests}`,
+    `Address: ${formState.address}`,
+    `Date: ${formState.date}`,
+    `Time: ${formState.time}`,
+    `Water access: ${formState.waterAccess}`,
+    `Power outlet: ${formState.powerGrid}`,
+    `Surface: ${formState.terrain}`,
+    `Details: ${formState.details || 'N/A'}`,
+  ].join('\n');
 
   const openMailFallback = () => {
     const subject = encodeURIComponent(`Foam party quote request from ${formState.fullName}`);
@@ -98,28 +95,27 @@ export default function BookingForm() {
     setError(null);
 
     try {
-      const emailJsConfigured =
-        EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY;
-
-      if (emailJsConfigured) {
-        const emailjs = await import('@emailjs/browser');
-        await emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_TEMPLATE_ID,
-          payload,
-          EMAILJS_PUBLIC_KEY
-        );
-      } else {
-        openMailFallback();
-      }
+      await submitHubSpotForm({
+        portalId: hubspot.portalId,
+        formId: hubspot.quoteFormId,
+        pageName: 'Foam Party quote request',
+        fields: [
+          { name: 'firstname', value: firstName || formState.fullName },
+          { name: 'lastname', value: lastName },
+          { name: 'email', value: formState.email },
+          { name: 'phone', value: formState.phone },
+          { name: 'message', value: eventSummary },
+        ],
+      });
 
       setShowConfirmation(true);
     } catch (err) {
       console.error('Booking form error:', err);
+      openMailFallback();
       setError(
         lang === 'en'
-          ? 'Something went wrong. Please try again or call us directly.'
-          : 'Algo salio mal. Por favor intenta de nuevo o llamanos directamente.'
+          ? 'We opened your email app as a backup because HubSpot did not accept the request.'
+          : 'Abrimos tu app de correo como respaldo porque HubSpot no acepto la solicitud.'
       );
     } finally {
       setIsSubmitting(false);

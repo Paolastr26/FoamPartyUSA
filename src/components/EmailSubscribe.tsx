@@ -1,6 +1,8 @@
 import { FormEvent, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { hubspot } from '../data/hubspot';
+import { submitHubSpotForm } from '../utils/hubspotForms';
 import Reveal from './motion/Reveal';
 import Container from './ui/Container';
 
@@ -8,13 +10,32 @@ export default function EmailSubscribe() {
   const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [isSubscribed, setIsSubscribed] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setError(null);
 
     if (email) {
-      setIsSubscribed(true);
-      setEmail('');
+      setIsSubmitting(true);
+
+      try {
+        await submitHubSpotForm({
+          portalId: hubspot.portalId,
+          formId: hubspot.promoFormId,
+          pageName: 'Foam Party promo signup',
+          fields: [{ name: 'email', value: email }],
+        });
+
+        setIsSubscribed(true);
+        setEmail('');
+      } catch (err) {
+        console.error('HubSpot subscribe error:', err);
+        setError(t.subscribe.error);
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -50,15 +71,22 @@ export default function EmailSubscribe() {
               />
               <button
                 type="submit"
+                disabled={isSubmitting}
                 className="brand-cta rounded-full px-8 py-4 font-bold transition-all duration-300 hover:-translate-y-0.5"
               >
-                {t.subscribe.button}
+                {isSubmitting ? t.subscribe.submitting : t.subscribe.button}
               </button>
             </form>
           ) : (
             <div className="py-4 text-xl font-bold text-[#5BC8EE]">
               {t.subscribe.success}
             </div>
+          )}
+
+          {error && (
+            <p className="mt-4 text-sm font-bold text-[#F97316]">
+              {error}
+            </p>
           )}
 
           <p className="mt-6 text-xs text-[#888780]">{t.subscribe.disclaimer}</p>

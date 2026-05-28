@@ -146,7 +146,9 @@ export const translations = {
       subtitle: "Join the list. Be the first to know about discounts, new dates, and foam drops.",
       placeholder: "Enter your email",
       button: "Subscribe",
+      submitting: "Subscribing...",
       success: "You're in! 🫧",
+      error: "We couldn't save your email. Please try again.",
       disclaimer: "No spam. Unsubscribe anytime.",
     },
     contactCta: {
@@ -218,6 +220,10 @@ export const translations = {
         {
           title: "Contact options",
           body: "If you call, text, email, or use WhatsApp, those services may process your message according to their own privacy practices.",
+        },
+        {
+          title: "HubSpot CRM",
+          body: "Form submissions may be sent to HubSpot so the team can organize quote requests, follow up with leads, and manage promo subscribers.",
         },
         {
           title: "Cookies and tracking",
@@ -389,7 +395,9 @@ export const translations = {
       subtitle: "Únete a la lista. Sé el primero en conocer descuentos, nuevas fechas y eventos de espuma.",
       placeholder: "Ingresa tu correo",
       button: "Suscribirse",
+      submitting: "Guardando...",
       success: "¡Estás dentro! 🫧",
+      error: "No pudimos guardar tu correo. Intenta de nuevo.",
       disclaimer: "Sin spam. Cancela cuando quieras.",
     },
     contactCta: {
@@ -461,6 +469,10 @@ export const translations = {
         {
           title: "Opciones de contacto",
           body: "Si llamas, envias mensaje, correo o usas WhatsApp, esos servicios pueden procesar tu mensaje segun sus propias practicas de privacidad.",
+        },
+        {
+          title: "HubSpot CRM",
+          body: "Los envios de formularios pueden enviarse a HubSpot para que el equipo organice cotizaciones, de seguimiento a leads y gestione suscriptores de promociones.",
         },
         {
           title: "Cookies y rastreo",

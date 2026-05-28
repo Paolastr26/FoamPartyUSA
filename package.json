@@ -11,7 +11,6 @@
     "typecheck": "tsc --noEmit -p tsconfig.app.json"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "@fontsource/caveat": "^5.2.8",
     "@fontsource/nunito": "^5.2.7",
     "lucide-react": "^0.344.0",
