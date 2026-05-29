@@ -27,6 +27,12 @@ export const media = {
   crowdVideo,
   streetFoamVideo,
   groupPhoto,
+  videoPosters: {
+    featured: groupPhoto,
+    foamField: foamFieldCrowd,
+    street: foamStreetOne,
+    crowd: foamWideField,
+  },
   gallery: [
     {
       src: foamJoy,

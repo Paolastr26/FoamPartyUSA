@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { media } from '../data/media';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Play, Volume2, VolumeX } from 'lucide-react';
 import Reveal from './motion/Reveal';
 import Container from './ui/Container';
 
 export default function VideoSection() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
-  const videoRefs = useRef<HTMLVideoElement[]>([]);
+  const featuredVideoRef = useRef<HTMLVideoElement | null>(null);
+  const clipVideoRefs = useRef<HTMLVideoElement[]>([]);
   const [isMuted, setIsMuted] = useState(true);
+  const [isSectionVisible, setIsSectionVisible] = useState(false);
+  const [activeClipIndex, setActiveClipIndex] = useState<number | null>(null);
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -18,15 +21,7 @@ export default function VideoSection() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        videoRefs.current.forEach((video) => {
-          if (!video) return;
-
-          if (entry.isIntersecting) {
-            video.play().catch(() => undefined);
-          } else {
-            video.pause();
-          }
-        });
+        setIsSectionVisible(entry.isIntersecting);
       },
       { threshold: 0.2 }
     );
@@ -36,19 +31,47 @@ export default function VideoSection() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const featuredVideo = featuredVideoRef.current;
+
+    if (!featuredVideo) return;
+
+    if (isSectionVisible) {
+      featuredVideo.play().catch(() => undefined);
+    } else {
+      featuredVideo.pause();
+    }
+  }, [isSectionVisible]);
+
+  useEffect(() => {
+    clipVideoRefs.current.forEach((video, index) => {
+      if (!video) return;
+
+      if (isSectionVisible && activeClipIndex === index) {
+        video.play().catch(() => undefined);
+      } else {
+        video.pause();
+      }
+    });
+  }, [activeClipIndex, isSectionVisible]);
+
   const clips = [
-    { src: media.foamFieldVideo, label: t.video.clipFoam },
-    { src: media.streetFoamVideo, label: t.video.clipStreet },
-    { src: media.crowdVideo, label: t.video.clipCrowd },
+    { src: media.foamFieldVideo, label: t.video.clipFoam, poster: media.videoPosters.foamField },
+    { src: media.streetFoamVideo, label: t.video.clipStreet, poster: media.videoPosters.street },
+    { src: media.crowdVideo, label: t.video.clipCrowd, poster: media.videoPosters.crowd },
   ];
 
   const toggleMute = () => {
-    const featuredVideo = videoRefs.current[0];
+    const featuredVideo = featuredVideoRef.current;
 
     if (featuredVideo) {
       featuredVideo.muted = !isMuted;
       setIsMuted(!isMuted);
     }
+  };
+
+  const toggleClip = (index: number) => {
+    setActiveClipIndex((currentIndex) => (currentIndex === index ? null : index));
   };
 
   return (
@@ -76,7 +99,7 @@ export default function VideoSection() {
             <Reveal variant="scale-in" className="video-card media-lift relative overflow-hidden rounded-lg bg-[#2C2C2A]">
               <video
                 ref={(node) => {
-                  if (node) videoRefs.current[0] = node;
+                  featuredVideoRef.current = node;
                 }}
                 className="aspect-[9/16] h-full min-h-[520px] w-full object-cover"
                 autoPlay
@@ -84,6 +107,7 @@ export default function VideoSection() {
                 loop
                 playsInline
                 preload="metadata"
+                poster={media.videoPosters.featured}
               >
                 <source src={media.glowVideo} type="video/mp4" />
               </video>
@@ -110,25 +134,43 @@ export default function VideoSection() {
                 <Reveal
                   key={clip.label}
                   delay={120 + index * 90}
-                  className="video-card media-lift relative min-h-[164px] overflow-hidden rounded-lg bg-[#2C2C2A]"
+                  className="min-h-[164px]"
                 >
-                  <video
-                    ref={(node) => {
-                      if (node) videoRefs.current[index + 1] = node;
+                  <button
+                    type="button"
+                    onClick={() => toggleClip(index)}
+                    onMouseEnter={() => setActiveClipIndex(index)}
+                    onMouseLeave={() => {
+                      setActiveClipIndex((currentIndex) =>
+                        currentIndex === index ? null : currentIndex
+                      );
                     }}
-                    className="h-full min-h-[164px] w-full object-cover"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
+                    className="video-card media-lift group relative block min-h-[164px] w-full overflow-hidden rounded-lg bg-[#2C2C2A] p-0 text-left"
+                    aria-label={`Play ${clip.label}`}
                   >
-                    <source src={clip.src} type="video/mp4" />
-                  </video>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-black/0" />
-                  <p className="absolute bottom-4 left-4 text-sm font-black uppercase tracking-[2px] text-white">
-                    {clip.label}
-                  </p>
+                    <video
+                      ref={(node) => {
+                        if (node) clipVideoRefs.current[index] = node;
+                      }}
+                      className="h-full min-h-[164px] w-full object-cover"
+                      muted
+                      loop
+                      playsInline
+                      preload="none"
+                      poster={clip.poster}
+                    >
+                      <source src={clip.src} type="video/mp4" />
+                    </video>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-black/0" />
+                    {activeClipIndex !== index && (
+                      <span className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/18 text-white backdrop-blur transition-transform duration-300 group-hover:scale-105">
+                        <Play size={16} fill="currentColor" />
+                      </span>
+                    )}
+                    <p className="absolute bottom-4 left-4 text-sm font-black uppercase tracking-[2px] text-white">
+                      {clip.label}
+                    </p>
+                  </button>
                 </Reveal>
               ))}
             </div>
