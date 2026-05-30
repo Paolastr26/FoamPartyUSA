@@ -142,6 +142,19 @@ export const translations = {
       q6: "How far in advance should I book?",
       a6: "We recommend booking 2-4 weeks in advance, especially for weekend events. However, we can often accommodate last-minute requests if our schedule allows. Contact us to check availability!",
     },
+    setupRequirements: {
+      title: "What do you need for a foam party?",
+      subtitle: "A few simple requirements help us create a safe, smooth, and unforgettable foam experience.",
+      items: [
+        "Access to electricity",
+        "A clean water supply with a garden hose connection",
+        "An outdoor space",
+        "Grass or a smooth, level paved surface",
+        "An area clear of trip hazards",
+        "Adult supervision for children under 15",
+      ],
+      weatherNote: "Light rain may be acceptable, but dangerous weather conditions can affect the event. Contact us if the forecast changes.",
+    },
     // Booking Form
     booking: {
       title: "Request a Quote",
@@ -423,6 +436,19 @@ export const translations = {
       a5: "¡Las fiestas de espuma son aún más divertidas bajo la lluvia! Sin embargo, por razones de seguridad, podemos reprogramar en caso de clima severo o rayos. Ofrecemos reprogramación flexible sin costo adicional.",
       q6: "¿Con cuánta anticipación debo reservar?",
       a6: "Recomendamos reservar con 2-4 semanas de anticipación, especialmente para eventos de fin de semana. Sin embargo, a menudo podemos acomodar solicitudes de último minuto si nuestro horario lo permite.",
+    },
+    setupRequirements: {
+      title: "¿Qué necesitas para una fiesta de espuma?",
+      subtitle: "Algunos requisitos sencillos nos ayudan a crear una experiencia de espuma segura, fluida e inolvidable.",
+      items: [
+        "Acceso a electricidad",
+        "Suministro de agua limpia con conexión para manguera de jardín",
+        "Un espacio exterior",
+        "Césped o una superficie pavimentada lisa y nivelada",
+        "Un área libre de obstáculos que puedan causar tropiezos",
+        "Supervisión de adultos para menores de 15 años",
+      ],
+      weatherNote: "Una lluvia ligera puede ser aceptable, pero las condiciones climáticas peligrosas pueden afectar el evento. Contáctanos si cambia el pronóstico.",
     },
     // Booking Form
     booking: {

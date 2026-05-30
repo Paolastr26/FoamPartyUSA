@@ -7,6 +7,7 @@ import PhotoMarquee from './components/PhotoMarquee';
 import VideoSection from './components/VideoSection';
 import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
+import SetupRequirements from './components/SetupRequirements';
 import BookingForm from './components/BookingForm';
 import EmailSubscribe from './components/EmailSubscribe';
 import ContactCTA from './components/ContactCTA';
@@ -36,6 +37,7 @@ function App() {
               <VideoSection />
               <Testimonials />
               <FAQ />
+              <SetupRequirements />
               <BookingForm />
               <EmailSubscribe />
               <ContactCTA />
