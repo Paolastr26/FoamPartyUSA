@@ -2,6 +2,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Protocols from './components/Protocols';
+import EventTypes from './components/EventTypes';
 import PhotoMarquee from './components/PhotoMarquee';
 import VideoSection from './components/VideoSection';
 import Testimonials from './components/Testimonials';
@@ -30,6 +31,7 @@ function App() {
             <>
               <Hero />
               <Protocols />
+              <EventTypes />
               <PhotoMarquee />
               <VideoSection />
               <Testimonials />

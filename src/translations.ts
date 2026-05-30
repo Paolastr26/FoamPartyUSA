@@ -57,6 +57,26 @@ export const translations = {
         ],
       },
     },
+    eventTypes: {
+      title: "Perfect for every celebration",
+      subtitle: "From backyard birthdays to large community events, we bring a memorable foam experience to every occasion.",
+      items: [
+        "Birthday parties",
+        "School events",
+        "Church events",
+        "Daycare events",
+        "Summer camps",
+        "Community events",
+        "Festivals",
+        "Corporate events",
+        "Graduation parties",
+        "Backyard parties",
+        "Fundraisers",
+        "College events",
+        "Resorts",
+        "Glow Foam Party",
+      ],
+    },
     // Photo Marquee
     marquee: {
       eyebrow: "VISUAL LOGS · RECENT EVENTS",
@@ -318,6 +338,26 @@ export const translations = {
           "Diversión segura para niños y familias",
         ],
       },
+    },
+    eventTypes: {
+      title: "Perfecto para cada celebración",
+      subtitle: "Desde cumpleaños en casa hasta grandes eventos comunitarios, llevamos una experiencia de espuma memorable a cada ocasión.",
+      items: [
+        "Fiestas de cumpleaños",
+        "Eventos escolares",
+        "Eventos de iglesias",
+        "Eventos de guarderías",
+        "Campamentos de verano",
+        "Eventos comunitarios",
+        "Festivales",
+        "Eventos corporativos",
+        "Fiestas de graduación",
+        "Fiestas en casa",
+        "Recaudaciones de fondos",
+        "Eventos universitarios",
+        "Resorts",
+        "Glow Foam Party",
+      ],
     },
     // Photo Marquee
     marquee: {
