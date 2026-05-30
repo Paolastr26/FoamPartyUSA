@@ -14,11 +14,11 @@ export const translations = {
     // Hero
     hero: {
       badge: "EST. 2015 · Pittsburgh, PA",
-      welcome: "Welcome to",
-      title: "Foam Party Pittsburgh",
+      welcome: "We bring the Foam,",
+      title: "and you bring the fun.",
       subtitle: "The ultimate foam party experience for birthdays, festivals, corporate events, and backyard celebrations. Safe. Clean. Unforgettable.",
-      bookNow: "Get Quote",
-      contactUs: "Contact Us",
+      bookNow: "Request a quote",
+      contactUs: "Call us",
       trustSafe: "Kid-safe foam",
       trustSetup: "Pro setup",
       trustEvents: "Any event size",
@@ -26,19 +26,36 @@ export const translations = {
     // Protocols
     protocols: {
       eyebrow: "SAFETY & SATISFACTION GUARANTEED",
-      title: "Core ",
-      titleAccent: "Protocols",
+      title: "Why families choose us",
+      titleAccent: "",
+      subtitle: "From backyard birthdays to school and community events, every foam party is planned to feel exciting, clean, and professionally managed.",
       card1: {
-        title: "100% Satisfaction",
-        body: "Our hypoallergenic, biodegradable foam is safe for all ages, pets, and the environment. We use only the highest quality solutions that leave no residue and are completely non-toxic.",
+        title: "Experience",
+        body: "With more than 50 years in entertainment, we know how to keep the energy high and create an experience that fits your event, your space, and your guests.",
+        tags: [
+          "50+ years of entertainment experience",
+          "Established in 2015",
+          "Serving Pittsburgh and beyond",
+        ],
       },
       card2: {
-        title: "Pro Equipment",
-        body: "We use commercial-grade FoamDaddy machines that fill any space with mountains of foam in minutes. Professional setup, consistent output, and reliable performance every time.",
+        title: "Caring",
+        body: "Every event is treated with attention to detail. Whether it is a birthday, school event, fundraiser, or community celebration, we work to make the experience easy, memorable, and family-friendly.",
+        tags: [
+          "Family-friendly service",
+          "Customizable packages",
+          "Fast and clear communication",
+        ],
       },
       card3: {
-        title: "Any Occasion",
-        body: "From intimate backyard birthday parties to massive festival crowds, we scale our operations to fit your needs. No event too small, no crowd too large.",
+        title: "Safety",
+        // TODO: Confirm product technical documentation before adding public biodegradable, non-toxic, or hypoallergenic claims.
+        body: "Our foam parties are planned with safety and cleanliness in mind. Every setup is organized around a clear area, a suitable surface, and responsible adult supervision so families can focus on enjoying the experience.",
+        tags: [
+          "Clean setup",
+          "Professional service",
+          "Safe fun for kids and families",
+        ],
       },
     },
     // Photo Marquee
@@ -260,11 +277,11 @@ export const translations = {
     // Hero
     hero: {
       badge: "EST. 2015 · Pittsburgh, PA",
-      welcome: "Bienvenido a",
-      title: "Foam Party Pittsburgh",
+      welcome: "Nosotros llevamos la espuma",
+      title: "y tú pones la diversión.",
       subtitle: "La experiencia definitiva de fiesta de espuma para cumpleaños, festivales, eventos corporativos y celebraciones en el jardín. Segura. Limpia. Inolvidable.",
-      bookNow: "Cotizar Ahora",
-      contactUs: "Contáctanos",
+      bookNow: "Solicitar cotización",
+      contactUs: "Llámanos",
       trustSafe: "Espuma segura",
       trustSetup: "Instalacion pro",
       trustEvents: "Eventos de todo tamano",
@@ -272,19 +289,36 @@ export const translations = {
     // Protocols
     protocols: {
       eyebrow: "SEGURIDAD Y SATISFACCIÓN GARANTIZADAS",
-      title: "Protocolos ",
-      titleAccent: "Principales",
+      title: "¿Por qué nos eligen las familias?",
+      titleAccent: "",
+      subtitle: "Desde cumpleaños en casa hasta eventos escolares y comunitarios, cada fiesta de espuma se planifica para ofrecer una experiencia emocionante, limpia y manejada profesionalmente.",
       card1: {
-        title: "100% Satisfacción",
-        body: "Nuestra espuma hipoalergénica y biodegradable es segura para todas las edades, mascotas y el medio ambiente. Usamos solo soluciones de la más alta calidad que no dejan residuos y son completamente no tóxicas.",
+        title: "Experiencia",
+        body: "Con más de 50 años en el mundo del entretenimiento, sabemos cómo mantener la energía y crear una experiencia adaptada al evento, el espacio y los invitados.",
+        tags: [
+          "Más de 50 años de experiencia en entretenimiento",
+          "Establecidos desde 2015",
+          "Atendemos Pittsburgh y sus alrededores",
+        ],
       },
       card2: {
-        title: "Equipo Profesional",
-        body: "Usamos máquinas FoamDaddy de grado comercial que llenan cualquier espacio con montañas de espuma en minutos. Configuración profesional, producción consistente y rendimiento confiable cada vez.",
+        title: "Atención",
+        body: "Cada evento recibe atención a los detalles. Ya sea un cumpleaños, un evento escolar, una recaudación de fondos o una celebración comunitaria, trabajamos para que la experiencia sea sencilla, memorable y familiar.",
+        tags: [
+          "Servicio familiar",
+          "Paquetes personalizables",
+          "Comunicación rápida y clara",
+        ],
       },
       card3: {
-        title: "Cualquier Ocasion",
-        body: "Desde fiestas de cumpleaños íntimas en el jardín hasta multitudes masivas en festivales, escalamos nuestras operaciones para satisfacer tus necesidades. Ningún evento es demasiado pequeño, ninguna multitud demasiado grande.",
+        title: "Seguridad",
+        // TODO: Confirm product technical documentation before adding public biodegradable, non-toxic, or hypoallergenic claims.
+        body: "Nuestras fiestas de espuma se planifican tomando en cuenta la seguridad y la limpieza. Cada montaje se organiza en un área despejada, con una superficie adecuada y supervisión responsable de adultos para que las familias puedan concentrarse en disfrutar la experiencia.",
+        tags: [
+          "Montaje limpio",
+          "Servicio profesional",
+          "Diversión segura para niños y familias",
+        ],
       },
     },
     // Photo Marquee

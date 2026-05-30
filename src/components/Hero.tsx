@@ -1,4 +1,4 @@
-import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, Phone, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { media } from '../data/media';
 import { site } from '../data/site';
@@ -59,12 +59,12 @@ export default function Hero() {
                   <ArrowRight size={20} />
                 </Button>
                 <Button
-                  href="#contact"
+                  href={site.directContactHref}
                   variant="outline"
                   size="lg"
                   className="subscribe-contact-button"
                 >
-                  <MessageCircle size={19} />
+                  <Phone size={19} />
                   {t.hero.contactUs}
                 </Button>
               </div>
