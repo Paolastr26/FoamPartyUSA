@@ -60,6 +60,8 @@ export const translations = {
     eventTypes: {
       title: "Perfect for every celebration",
       subtitle: "From backyard birthdays to large community events, we bring a memorable foam experience to every occasion.",
+      viewAllLabel: "View all event types",
+      showLessLabel: "Show less",
       items: [
         "Birthday parties",
         "School events",
@@ -143,8 +145,10 @@ export const translations = {
       a6: "We recommend booking 2-4 weeks in advance, especially for weekend events. However, we can often accommodate last-minute requests if our schedule allows. Contact us to check availability!",
     },
     setupRequirements: {
-      title: "What do you need for a foam party?",
-      subtitle: "A few simple requirements help us create a safe, smooth, and unforgettable foam experience.",
+      title: "Before you book",
+      subtitle: "A few simple things help us create the best foam experience.",
+      viewLabel: "View setup requirements",
+      hideLabel: "Hide requirements",
       items: [
         "Access to electricity",
         "A clean water supply with a garden hose connection",
@@ -355,6 +359,8 @@ export const translations = {
     eventTypes: {
       title: "Perfecto para cada celebración",
       subtitle: "Desde cumpleaños en casa hasta grandes eventos comunitarios, llevamos una experiencia de espuma memorable a cada ocasión.",
+      viewAllLabel: "Ver todos los tipos de eventos",
+      showLessLabel: "Mostrar menos",
       items: [
         "Fiestas de cumpleaños",
         "Eventos escolares",
@@ -438,8 +444,10 @@ export const translations = {
       a6: "Recomendamos reservar con 2-4 semanas de anticipación, especialmente para eventos de fin de semana. Sin embargo, a menudo podemos acomodar solicitudes de último minuto si nuestro horario lo permite.",
     },
     setupRequirements: {
-      title: "¿Qué necesitas para una fiesta de espuma?",
-      subtitle: "Algunos requisitos sencillos nos ayudan a crear una experiencia de espuma segura, fluida e inolvidable.",
+      title: "Antes de reservar",
+      subtitle: "Algunos requisitos sencillos nos ayudan a crear la mejor experiencia de espuma.",
+      viewLabel: "Ver requisitos de instalación",
+      hideLabel: "Ocultar requisitos",
       items: [
         "Acceso a electricidad",
         "Suministro de agua limpia con conexión para manguera de jardín",
