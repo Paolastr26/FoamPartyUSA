@@ -10,11 +10,10 @@ export const translations = {
       gallery: "Gallery",
       videos: "Videos",
       bookNow: "Get Quote",
-      phone: "(412) 555-FOAM",
     },
     // Hero
     hero: {
-      badge: "EST. 2024 · Pittsburgh, PA",
+      badge: "EST. 2015 · Pittsburgh, PA",
       welcome: "Welcome to",
       title: "Foam Party Pittsburgh",
       subtitle: "The ultimate foam party experience for birthdays, festivals, corporate events, and backyard celebrations. Safe. Clean. Unforgettable.",
@@ -243,8 +242,6 @@ export const translations = {
     // Footer
     footer: {
       tagline: "Bringing the cleanest, craziest fun to Pittsburgh",
-      phone: "(412) 555-FOAM",
-      email: "hello@foampartypgh.com",
       copyright: "© 2024 Foam Party Pittsburgh. All rights reserved.",
       privacy: "Privacy Policy",
       terms: "Terms of Service",
@@ -259,11 +256,10 @@ export const translations = {
       gallery: "Galería",
       videos: "Videos",
       bookNow: "Cotizar",
-      phone: "(412) 555-FOAM",
     },
     // Hero
     hero: {
-      badge: "EST. 2024 · Pittsburgh, PA",
+      badge: "EST. 2015 · Pittsburgh, PA",
       welcome: "Bienvenido a",
       title: "Foam Party Pittsburgh",
       subtitle: "La experiencia definitiva de fiesta de espuma para cumpleaños, festivales, eventos corporativos y celebraciones en el jardín. Segura. Limpia. Inolvidable.",
@@ -492,8 +488,6 @@ export const translations = {
     // Footer
     footer: {
       tagline: "Traemos la diversión más limpia y loca a Pittsburgh",
-      phone: "(412) 555-FOAM",
-      email: "hello@foampartypgh.com",
       copyright: "© 2024 Foam Party Pittsburgh. Todos los derechos reservados.",
       privacy: "Política de Privacidad",
       terms: "Términos de Servicio",

@@ -86,7 +86,7 @@ export default function BookingForm() {
       ].join('\n')
     );
 
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+    window.location.href = `${site.emailHref}?subject=${subject}&body=${body}`;
   };
 
   const handleSubmit = async (e: FormEvent) => {
