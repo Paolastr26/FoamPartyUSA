@@ -49,11 +49,10 @@ export const translations = {
       },
       card3: {
         title: "Safety",
-        // TODO: Confirm product technical documentation before adding public biodegradable, non-toxic, or hypoallergenic claims.
-        body: "Our foam parties are planned with safety and cleanliness in mind. Every setup is organized around a clear area, a suitable surface, and responsible adult supervision so families can focus on enjoying the experience.",
+        body: "Our biodegradable, non-toxic, and hypoallergenic foam solution is designed for safe, worry-free fun. Every setup is planned around a clean area, a suitable surface, and responsible adult supervision.",
         tags: [
-          "Clean setup",
-          "Professional service",
+          "Biodegradable foam solution",
+          "Professional setup",
           "Safe fun for kids and families",
         ],
       },
@@ -312,11 +311,10 @@ export const translations = {
       },
       card3: {
         title: "Seguridad",
-        // TODO: Confirm product technical documentation before adding public biodegradable, non-toxic, or hypoallergenic claims.
-        body: "Nuestras fiestas de espuma se planifican tomando en cuenta la seguridad y la limpieza. Cada montaje se organiza en un área despejada, con una superficie adecuada y supervisión responsable de adultos para que las familias puedan concentrarse en disfrutar la experiencia.",
+        body: "Nuestra solución de espuma biodegradable, no tóxica e hipoalergénica está diseñada para una diversión segura y sin preocupaciones. Cada montaje se planifica en un área limpia, con una superficie adecuada y supervisión responsable de adultos.",
         tags: [
-          "Montaje limpio",
-          "Servicio profesional",
+          "Solución de espuma biodegradable",
+          "Montaje profesional",
           "Diversión segura para niños y familias",
         ],
       },
