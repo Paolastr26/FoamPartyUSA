@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   CalendarCheck,
@@ -58,10 +58,25 @@ export default function FoamChatbot() {
 
   const currentTopic = topics.find((topic) => topic.key === activeTopic) ?? topics[0];
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
+
   return (
     <>
       {isOpen && (
         <aside
+          id="foam-chatbot-panel"
           className="chatbot-panel fixed bottom-24 left-3 right-3 z-[70] overflow-hidden rounded-[28px] border border-white/70 bg-[#FAFAF7] shadow-[0_28px_90px_rgba(6,29,47,0.24)] sm:left-auto sm:right-6 sm:w-[410px]"
           aria-label={t.chatbot.panelLabel}
         >
@@ -183,6 +198,7 @@ export default function FoamChatbot() {
         className="chatbot-launcher fixed bottom-5 right-4 z-[71] flex items-center gap-3 rounded-full bg-[#061d2f] py-2 pl-2 pr-5 text-white shadow-[0_18px_50px_rgba(6,29,47,0.32)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#0b2b45] sm:right-6"
         aria-label={isOpen ? t.chatbot.closeLabel : t.chatbot.openLabel}
         aria-expanded={isOpen}
+        aria-controls="foam-chatbot-panel"
       >
         <span className="grid h-[52px] w-[52px] place-items-center rounded-full bg-white">
           {isOpen ? (

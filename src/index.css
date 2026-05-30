@@ -614,6 +614,15 @@ textarea:focus {
   border-bottom-color: var(--foam-blue-deep) !important;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--foam-gold) !important;
+  outline-offset: 3px;
+}
+
 /* Button hover effects */
 .btn-teal {
   transition: all 0.2s ease;
