@@ -194,14 +194,15 @@ export const translations = {
     // Email Subscription
     subscribe: {
       emoji: "🎉",
-      title: "Get early access to deals & events",
-      subtitle: "Join the list. Be the first to know about discounts, new dates, and foam drops.",
+      title: "Stay in the foam loop",
+      subtitle: "Be the first to know about upcoming foam events, seasonal promotions, community events, updates, and giveaways.",
       placeholder: "Enter your email",
+      emailLabel: "Email address for promotional updates",
       button: "Subscribe",
       submitting: "Subscribing...",
       success: "You're in! 🫧",
       error: "We couldn't save your email. Please try again.",
-      disclaimer: "No spam. Unsubscribe anytime.",
+      disclaimer: "By subscribing, you agree to receive promotional emails from Foam Party Pittsburgh. You can unsubscribe at any time.",
     },
     contactCta: {
       eyebrow: "Direct contact",
@@ -495,14 +496,15 @@ export const translations = {
     // Email Subscription
     subscribe: {
       emoji: "🎉",
-      title: "Obtén acceso anticipado a ofertas y eventos",
-      subtitle: "Únete a la lista. Sé el primero en conocer descuentos, nuevas fechas y eventos de espuma.",
+      title: "Mantente al día con la espuma",
+      subtitle: "Sé de las primeras personas en enterarte de próximos eventos de espuma, promociones de temporada, eventos comunitarios, novedades y sorteos.",
       placeholder: "Ingresa tu correo",
+      emailLabel: "Correo electrónico para novedades promocionales",
       button: "Suscribirse",
       submitting: "Guardando...",
       success: "¡Estás dentro! 🫧",
       error: "No pudimos guardar tu correo. Intenta de nuevo.",
-      disclaimer: "Sin spam. Cancela cuando quieras.",
+      disclaimer: "Al suscribirte, aceptas recibir correos promocionales de Foam Party Pittsburgh. Puedes cancelar la suscripción en cualquier momento.",
     },
     contactCta: {
       eyebrow: "Contacto directo",

@@ -61,18 +61,23 @@ export default function EmailSubscribe() {
 
           {!isSubscribed ? (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:flex-row">
+              <label htmlFor="promo-email" className="sr-only">
+                {t.subscribe.emailLabel}
+              </label>
               <input
+                id="promo-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t.subscribe.placeholder}
+                aria-describedby="promo-consent"
                 required
-                className="flex-1 rounded-full border-2 border-[#5BC8EE] bg-[#1A1A18] px-6 py-4 text-white placeholder:text-[#888] focus:outline-none"
+                className="flex-1 rounded-full border-2 border-[#5BC8EE] bg-[#1A1A18] px-6 py-4 text-white placeholder:text-[#888] focus:outline-none focus:ring-2 focus:ring-[#F4CF2F]/70 focus:ring-offset-2 focus:ring-offset-[#151513]"
               />
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="brand-cta rounded-full px-8 py-4 font-bold transition-all duration-300 hover:-translate-y-0.5"
+                className="brand-cta rounded-full px-8 py-4 font-bold transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#F4CF2F]/70 focus:ring-offset-2 focus:ring-offset-[#151513]"
               >
                 {isSubmitting ? t.subscribe.submitting : t.subscribe.button}
               </button>
@@ -89,7 +94,9 @@ export default function EmailSubscribe() {
             </p>
           )}
 
-          <p className="mt-6 text-xs text-[#888780]">{t.subscribe.disclaimer}</p>
+          <p id="promo-consent" className="mt-6 text-xs leading-relaxed text-[#A7A59E]">
+            {t.subscribe.disclaimer}
+          </p>
         </Reveal>
       </Container>
     </section>
