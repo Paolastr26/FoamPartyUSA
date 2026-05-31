@@ -4,6 +4,22 @@ import foamFieldVideo from '../assets/media/foam-blast.mp4';
 import foamWaveVideo from '../assets/media/foam-wave.mp4';
 import crowdVideo from '../assets/media/crowd-energy.mp4';
 import streetFoamVideo from '../assets/media/foam-party-new-6120.mp4';
+import foamMomentFeatured from '../assets/media/foam-moments/foam-featured.mp4';
+import foamMomentSecondary01 from '../assets/media/foam-moments/foam-secondary-01.mp4';
+import foamMomentSecondary02 from '../assets/media/foam-moments/foam-secondary-02.mp4';
+import foamMomentSecondary03 from '../assets/media/foam-moments/foam-secondary-03.mp4';
+import foamMomentSecondary04 from '../assets/media/foam-moments/foam-secondary-04.mp4';
+import foamMomentSecondary05 from '../assets/media/foam-moments/foam-secondary-05.mp4';
+import foamMomentSecondary06 from '../assets/media/foam-moments/foam-secondary-06.mp4';
+import foamMomentSecondary07 from '../assets/media/foam-moments/foam-secondary-07.mp4';
+import foamMomentFeaturedPoster from '../assets/media/foam-moments/posters/foam-featured.webp';
+import foamMomentSecondary01Poster from '../assets/media/foam-moments/posters/foam-secondary-01.webp';
+import foamMomentSecondary02Poster from '../assets/media/foam-moments/posters/foam-secondary-02.webp';
+import foamMomentSecondary03Poster from '../assets/media/foam-moments/posters/foam-secondary-03.webp';
+import foamMomentSecondary04Poster from '../assets/media/foam-moments/posters/foam-secondary-04.webp';
+import foamMomentSecondary05Poster from '../assets/media/foam-moments/posters/foam-secondary-05.webp';
+import foamMomentSecondary06Poster from '../assets/media/foam-moments/posters/foam-secondary-06.webp';
+import foamMomentSecondary07Poster from '../assets/media/foam-moments/posters/foam-secondary-07.webp';
 import groupPhoto from '../assets/img/a59460cb254f5af721f922b36b017ed0.jpeg';
 import heroBackground from '../assets/img/web/hero/hero-background-final.webp';
 import gallery01 from '../assets/img/web/gallery/gallery-01.webp';
@@ -27,6 +43,93 @@ import gallery18 from '../assets/img/web/gallery/gallery-18.webp';
 import foamStreetOne from '../assets/img/web/IMG_3190.jpg';
 import foamFieldCrowd from '../assets/img/web/IMG_4382.jpg';
 import foamWideField from '../assets/img/web/IMG_6907.jpg';
+
+export type ExperienceVideo = {
+  id: string;
+  titleKey: string;
+  descriptionKey: string;
+  src: string;
+  poster: string;
+  orientation: 'vertical' | 'horizontal';
+  category: 'community' | 'birthday' | 'festival' | 'glow' | 'other';
+  featured?: boolean;
+};
+
+export const experienceVideos: ExperienceVideo[] = [
+  {
+    id: 'foam-featured',
+    titleKey: 'foamPartyEnergy',
+    descriptionKey: 'foamPartyEnergy',
+    src: foamMomentFeatured,
+    poster: foamMomentFeaturedPoster,
+    orientation: 'vertical',
+    category: 'community',
+    featured: true,
+  },
+  {
+    id: 'foam-secondary-01',
+    titleKey: 'communityFoamRush',
+    descriptionKey: 'communityFoamRush',
+    src: foamMomentSecondary01,
+    poster: foamMomentSecondary01Poster,
+    orientation: 'horizontal',
+    category: 'community',
+  },
+  {
+    id: 'foam-secondary-02',
+    titleKey: 'bigFoamMoment',
+    descriptionKey: 'bigFoamMoment',
+    src: foamMomentSecondary02,
+    poster: foamMomentSecondary02Poster,
+    orientation: 'vertical',
+    category: 'other',
+  },
+  {
+    id: 'foam-secondary-03',
+    titleKey: 'crowdEnergy',
+    descriptionKey: 'crowdEnergy',
+    src: foamMomentSecondary03,
+    poster: foamMomentSecondary03Poster,
+    orientation: 'vertical',
+    category: 'community',
+  },
+  {
+    id: 'foam-secondary-04',
+    titleKey: 'festivalFoamRush',
+    descriptionKey: 'festivalFoamRush',
+    src: foamMomentSecondary04,
+    poster: foamMomentSecondary04Poster,
+    orientation: 'horizontal',
+    category: 'festival',
+  },
+  {
+    id: 'foam-secondary-05',
+    titleKey: 'birthdayFoamFun',
+    descriptionKey: 'birthdayFoamFun',
+    src: foamMomentSecondary05,
+    poster: foamMomentSecondary05Poster,
+    orientation: 'vertical',
+    category: 'birthday',
+  },
+  {
+    id: 'foam-secondary-06',
+    titleKey: 'glowFoamExperience',
+    descriptionKey: 'glowFoamExperience',
+    src: foamMomentSecondary06,
+    poster: foamMomentSecondary06Poster,
+    orientation: 'vertical',
+    category: 'glow',
+  },
+  {
+    id: 'foam-secondary-07',
+    titleKey: 'foamWave',
+    descriptionKey: 'foamWave',
+    src: foamMomentSecondary07,
+    poster: foamMomentSecondary07Poster,
+    orientation: 'vertical',
+    category: 'glow',
+  },
+];
 
 export const media = {
   heroVideo,

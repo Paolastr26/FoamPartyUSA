@@ -104,17 +104,46 @@ export const translations = {
     },
     // Video Section
     video: {
-      overlay: "This is what we do",
-      eyebrow: "WATCH THE ENERGY",
-      title: "The page should ",
-      titleAccent: "move like the party",
-      subtitle: "Short vertical clips work best here: they feel real, social, and immediate without forcing phone videos into a wide cinematic crop.",
-      glowEyebrow: "Glow foam",
-      glowTitle: "Night party impact",
-      clipFoam: "Foam blast",
-      clipStreet: "Street foam",
-      clipWave: "Foam wave",
-      clipCrowd: "Crowd energy",
+      title: "Foam Moments",
+      subtitle: "See the energy. Hear the laughs. Picture your event here.",
+      guide: "Swipe or drag to explore videos",
+      previousLabel: "Previous videos",
+      nextLabel: "Next videos",
+      playLabel: "Play video",
+      items: {
+        foamPartyEnergy: {
+          title: "Foam Party Energy",
+          description: "A high-energy foam moment full of movement and smiles.",
+        },
+        communityFoamRush: {
+          title: "Community Foam Rush",
+          description: "A community celebration transformed by foam-filled fun.",
+        },
+        bigFoamMoment: {
+          title: "Big Foam Moment",
+          description: "A lively burst of foam that makes the party feel instant.",
+        },
+        crowdEnergy: {
+          title: "Crowd Energy",
+          description: "Real guests, real motion, and a party atmosphere you can feel.",
+        },
+        festivalFoamRush: {
+          title: "Festival Foam Rush",
+          description: "A wide foam moment built for bigger outdoor celebrations.",
+        },
+        birthdayFoamFun: {
+          title: "Birthday Foam Fun",
+          description: "A playful foam clip that feels made for family celebrations.",
+        },
+        glowFoamExperience: {
+          title: "Glow Foam Experience",
+          description: "A glow moment that brings a different kind of party energy.",
+        },
+        foamWave: {
+          title: "Foam Wave",
+          description: "A quick wave of foam that keeps the section moving.",
+        },
+      },
     },
     // Testimonials
     testimonials: {
@@ -413,17 +442,46 @@ export const translations = {
     },
     // Video Section
     video: {
-      overlay: "Esto es lo que hacemos",
-      eyebrow: "MIRA LA ENERGIA",
-      title: "La pagina debe ",
-      titleAccent: "moverse como la fiesta",
-      subtitle: "Los clips verticales cortos funcionan mejor aqui: se sienten reales, sociales e inmediatos sin forzar videos de telefono a un recorte horizontal.",
-      glowEyebrow: "Glow foam",
-      glowTitle: "Impacto de noche",
-      clipFoam: "Explosion de espuma",
-      clipStreet: "Espuma en la calle",
-      clipWave: "Ola de espuma",
-      clipCrowd: "Energia del grupo",
+      title: "Momentos de espuma",
+      subtitle: "Mira la energía, escucha las risas e imagina tu evento aquí.",
+      guide: "Desliza o arrastra para explorar videos",
+      previousLabel: "Videos anteriores",
+      nextLabel: "Videos siguientes",
+      playLabel: "Reproducir video",
+      items: {
+        foamPartyEnergy: {
+          title: "Energía Foam Party",
+          description: "Un momento de espuma lleno de movimiento y sonrisas.",
+        },
+        communityFoamRush: {
+          title: "Espuma Comunitaria",
+          description: "Una celebración comunitaria transformada con diversión de espuma.",
+        },
+        bigFoamMoment: {
+          title: "Gran Momento Foam",
+          description: "Una explosión de espuma que hace que la fiesta se sienta al instante.",
+        },
+        crowdEnergy: {
+          title: "Energía del Grupo",
+          description: "Invitados reales, movimiento real y un ambiente que se siente vivo.",
+        },
+        festivalFoamRush: {
+          title: "Espuma de Festival",
+          description: "Un momento amplio de espuma para celebraciones grandes al aire libre.",
+        },
+        birthdayFoamFun: {
+          title: "Diversión de Cumpleaños",
+          description: "Un clip divertido de espuma ideal para celebraciones familiares.",
+        },
+        glowFoamExperience: {
+          title: "Experiencia Glow Foam",
+          description: "Un momento glow con una energía diferente para la fiesta.",
+        },
+        foamWave: {
+          title: "Ola de Espuma",
+          description: "Una ola rápida de espuma que mantiene la sección en movimiento.",
+        },
+      },
     },
     // Testimonials
     testimonials: {
