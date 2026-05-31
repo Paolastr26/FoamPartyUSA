@@ -1,4 +1,4 @@
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import { Instagram, Facebook } from 'lucide-react';
 import penguinLogo from '../assets/img/Logo-transparent.png';
 import titleLogo from '../assets/img/foamPartyTextLogo-transparent.png';

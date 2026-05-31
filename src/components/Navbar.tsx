@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import { Menu, X, Instagram, Facebook } from 'lucide-react';
 import logo from '../assets/img/Logo-transparent.png';
 import titleLogo from '../assets/img/foamPartyTextLogo-transparent.png';

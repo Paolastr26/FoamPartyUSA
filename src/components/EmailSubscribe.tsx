@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Sparkles } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import { hubspot } from '../data/hubspot';
 import { submitHubSpotForm } from '../utils/hubspotForms';
 import Reveal from './motion/Reveal';

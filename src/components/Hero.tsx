@@ -1,5 +1,5 @@
 import { ArrowRight, Phone, Sparkles } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import { media } from '../data/media';
 import { site } from '../data/site';
 import Reveal from './motion/Reveal';

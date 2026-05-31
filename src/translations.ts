@@ -149,18 +149,9 @@ export const translations = {
     testimonials: {
       title: "What people ",
       titleAccent: "say",
-      review1: {
-        text: "We did this for my daughter's 7th birthday and the kids went absolutely insane. Best party decision we ever made.",
-        author: "Maria G.",
-      },
-      review2: {
-        text: "Brought them out for our company picnic. Professional, fast setup, everyone from interns to executives was in the foam. 10/10.",
-        author: "Derek P.",
-      },
-      review3: {
-        text: "I was nervous about the mess but they left our yard cleaner than before. Incredible experience.",
-        author: "Samantha R.",
-      },
+      googleSource: "Google Review",
+      googleCta: "Read more Google reviews",
+      starLabel: "5 star Google Review",
     },
     // FAQ
     faq: {
@@ -487,18 +478,9 @@ export const translations = {
     testimonials: {
       title: "Lo que la gente ",
       titleAccent: "dice",
-      review1: {
-        text: "Lo hicimos para el cumpleaños de mi hija de 7 años y los niños se volvieron locos. La mejor decisión de fiesta que tomamos.",
-        author: "María G.",
-      },
-      review2: {
-        text: "Los traje para nuestro picnic de empresa. Profesionales, configuración rápida, todos desde becarios hasta ejecutivos estaban en la espuma. 10/10.",
-        author: "Derek P.",
-      },
-      review3: {
-        text: "Estaba nerviosa por el desorden pero dejaron nuestro jardín más limpio que antes. Experiencia increíble.",
-        author: "Samantha R.",
-      },
+      googleSource: "Reseña de Google",
+      googleCta: "Ver más reseñas en Google",
+      starLabel: "Reseña de Google de 5 estrellas",
     },
     // FAQ
     faq: {

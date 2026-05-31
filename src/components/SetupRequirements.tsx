@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CloudSun, Droplets, Layers, MapPin, ShieldCheck, Users, Zap } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import Reveal from './motion/Reveal';
 import Stagger from './motion/Stagger';
 import Container from './ui/Container';

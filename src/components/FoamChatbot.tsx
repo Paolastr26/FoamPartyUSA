@@ -9,7 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import logo from '../assets/img/Logo-transparent.png';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import { site } from '../data/site';
 
 type ChatTopicKey = 'safety' | 'grass' | 'travel' | 'setup' | 'weather' | 'booking';

@@ -1,4 +1,4 @@
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import apcaLogo from '../assets/partners/apca-logo.png';
 import drcLogo from '../assets/partners/drc-printing.jpeg';
 import nacaLogo from '../assets/partners/naca-mid-atlantic.png';

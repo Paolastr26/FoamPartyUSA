@@ -1,9 +1,5 @@
 import heroVideo from '../assets/media/hero-foam-party.mp4';
-import glowVideo from '../assets/media/glow-foam-party.mp4';
-import foamFieldVideo from '../assets/media/foam-blast.mp4';
 import foamWaveVideo from '../assets/media/foam-wave.mp4';
-import crowdVideo from '../assets/media/crowd-energy.mp4';
-import streetFoamVideo from '../assets/media/foam-party-new-6120.mp4';
 import foamMomentFeatured from '../assets/media/foam-moments/foam-featured.mp4';
 import foamMomentSecondary01 from '../assets/media/foam-moments/foam-secondary-01.mp4';
 import foamMomentSecondary02 from '../assets/media/foam-moments/foam-secondary-02.mp4';
@@ -40,9 +36,6 @@ import gallery15 from '../assets/img/web/gallery/gallery-15.webp';
 import gallery16 from '../assets/img/web/gallery/gallery-16.webp';
 import gallery17 from '../assets/img/web/gallery/gallery-17.webp';
 import gallery18 from '../assets/img/web/gallery/gallery-18.webp';
-import foamStreetOne from '../assets/img/web/IMG_3190.jpg';
-import foamFieldCrowd from '../assets/img/web/IMG_4382.jpg';
-import foamWideField from '../assets/img/web/IMG_6907.jpg';
 
 export type ExperienceVideo = {
   id: string;
@@ -133,19 +126,9 @@ export const experienceVideos: ExperienceVideo[] = [
 
 export const media = {
   heroVideo,
-  glowVideo,
-  foamFieldVideo,
   foamWaveVideo,
-  crowdVideo,
-  streetFoamVideo,
   groupPhoto,
   heroBackground,
-  videoPosters: {
-    featured: groupPhoto,
-    foamField: foamFieldCrowd,
-    street: foamStreetOne,
-    crowd: foamWideField,
-  },
   gallery: [
     {
       src: gallery01,
@@ -238,38 +221,6 @@ export const media = {
       src: gallery18,
       alt: 'Guest playing beneath a burst of glow foam.',
       label: 'Glow Burst',
-    },
-  ],
-  videoClips: [
-    {
-      src: heroVideo,
-      title: 'Daytime Foam Party',
-      description: 'Best for the hero: bright, playful, and instantly clear.',
-    },
-    {
-      src: glowVideo,
-      title: 'Glow Foam Party',
-      description: 'Best for a premium/high-impact video section.',
-    },
-    {
-      src: foamFieldVideo,
-      title: 'Foam Blast',
-      description: 'Best for motion proof and texture.',
-    },
-    {
-      src: foamWaveVideo,
-      title: 'Foam Field',
-      description: 'Best as a supporting reel.',
-    },
-    {
-      src: streetFoamVideo,
-      title: 'Street Foam Energy',
-      description: 'Best for showing outdoor crowd movement and real event atmosphere.',
-    },
-    {
-      src: crowdVideo,
-      title: 'Crowd Energy',
-      description: 'Best for social proof.',
     },
   ],
 } as const;
