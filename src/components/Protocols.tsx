@@ -1,5 +1,5 @@
-import { useLanguage } from '../context/LanguageContext';
-import { Shield, Wrench, PartyPopper } from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
+import { Award, Heart, Shield } from 'lucide-react';
 import Container from './ui/Container';
 import SectionHeader from './ui/SectionHeader';
 import Stagger from './motion/Stagger';
@@ -9,23 +9,26 @@ export default function Protocols() {
 
   const cards = [
     {
-      icon: Shield,
+      icon: Award,
       title: t.protocols.card1.title,
       body: t.protocols.card1.body,
+      tags: t.protocols.card1.tags,
       accentColor: '#5BC8EE',
       number: '01',
     },
     {
-      icon: Wrench,
+      icon: Heart,
       title: t.protocols.card2.title,
       body: t.protocols.card2.body,
+      tags: t.protocols.card2.tags,
       accentColor: '#F4CF2F',
       number: '02',
     },
     {
-      icon: PartyPopper,
+      icon: Shield,
       title: t.protocols.card3.title,
       body: t.protocols.card3.body,
+      tags: t.protocols.card3.tags,
       accentColor: '#F06A16',
       number: '03',
     },
@@ -38,8 +41,11 @@ export default function Protocols() {
           eyebrow={t.protocols.eyebrow}
           title={t.protocols.title}
           accent={t.protocols.titleAccent}
-          className="mb-16"
+          className="mb-5"
         />
+        <p className="mx-auto mb-16 max-w-3xl text-center text-base leading-relaxed text-[#5F5D57]">
+          {t.protocols.subtitle}
+        </p>
 
         <Stagger className="grid gap-8 md:grid-cols-3">
           {cards.map((card, index) => {
@@ -74,6 +80,17 @@ export default function Protocols() {
                 <p className="text-sm leading-[1.7] text-white/[0.72]">
                   {card.body}
                 </p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {card.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-white/[0.12] bg-white/[0.07] px-3 py-1 text-[11px] font-black uppercase tracking-[1.4px] text-white/[0.74]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             );
           })}

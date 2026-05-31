@@ -1,5 +1,5 @@
 import { MessageCircle } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import { site } from '../data/site';
 import Reveal from './motion/Reveal';
 import Container from './ui/Container';

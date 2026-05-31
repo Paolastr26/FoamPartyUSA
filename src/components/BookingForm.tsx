@@ -1,6 +1,6 @@
 import { ChangeEvent, CSSProperties, FormEvent, useEffect, useState } from 'react';
 import { Calendar, Mail, MapPin, Phone, Send, Users } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import { hubspot } from '../data/hubspot';
 import { site } from '../data/site';
 import { submitHubSpotForm } from '../utils/hubspotForms';
@@ -86,7 +86,7 @@ export default function BookingForm() {
       ].join('\n')
     );
 
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+    window.location.href = `${site.emailHref}?subject=${subject}&body=${body}`;
   };
 
   const handleSubmit = async (e: FormEvent) => {

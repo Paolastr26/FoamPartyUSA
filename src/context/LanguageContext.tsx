@@ -1,19 +1,23 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { useEffect, useState, ReactNode } from 'react';
 import { translations } from '../translations';
+import { Language, LanguageContext } from './languageStore';
 
-type Language = 'en' | 'es';
-type TranslationStrings = typeof translations.en;
+const STORAGE_KEY = 'foam-party-language';
 
-interface LanguageContextType {
-  lang: Language;
-  setLang: (lang: Language) => void;
-  t: TranslationStrings;
+function getInitialLanguage(): Language {
+  if (typeof window === 'undefined') return 'en';
+
+  const savedLanguage = window.localStorage.getItem(STORAGE_KEY);
+
+  return savedLanguage === 'es' ? 'es' : 'en';
 }
 
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
-
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Language>('en');
+  const [lang, setLang] = useState<Language>(getInitialLanguage);
+
+  useEffect(() => {
+    window.localStorage.setItem(STORAGE_KEY, lang);
+  }, [lang]);
 
   const value = {
     lang,
@@ -26,12 +30,4 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       {children}
     </LanguageContext.Provider>
   );
-}
-
-export function useLanguage() {
-  const context = useContext(LanguageContext);
-  if (!context) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
-  }
-  return context;
 }

@@ -21,3 +21,15 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Heavy original media. Keep optimized web assets in src/assets/img/web.
+*.HEIC
+*.heic
+*.MOV
+*.mov
+src/assets/img/*.JPG
+src/assets/img/*.JPEG
+raw-assets/
+original-assets/
+backup-media/
+src/assets/Foam Party USA (Mark Video)/

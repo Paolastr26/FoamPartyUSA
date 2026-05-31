@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useEffect, useState } from 'react';
+import { useLanguage } from '../hooks/useLanguage';
 import { Menu, X, Instagram, Facebook } from 'lucide-react';
 import logo from '../assets/img/Logo-transparent.png';
 import titleLogo from '../assets/img/foamPartyTextLogo-transparent.png';
@@ -21,6 +21,26 @@ export default function Navbar() {
     { href: '/#gallery', label: t.nav.gallery },
     { href: '/#videos', label: t.nav.videos },
   ];
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const originalOverflow = document.body.style.overflow;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileOpen]);
 
   return (
     <>
@@ -118,6 +138,7 @@ export default function Navbar() {
             <button
               onClick={() => setLang(lang === 'en' ? 'es' : 'en')}
               className="text-sm font-medium"
+              aria-label={lang === 'en' ? 'Switch language to Spanish' : 'Switch language to English'}
             >
               <span className={lang === 'en' ? 'text-[#007FA3]' : 'text-[#888780]'}>
                 EN
@@ -135,6 +156,7 @@ export default function Navbar() {
             className="md:hidden p-2"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -143,7 +165,10 @@ export default function Navbar() {
 
       {/* Mobile Menu Overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center gap-8 animate-fade-in">
+        <div
+          id="mobile-menu"
+          className="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center gap-8 animate-fade-in"
+        >
           {/* Mobile Social Icons */}
           <div className="flex items-center gap-6 mb-4">
             <a
@@ -187,6 +212,7 @@ export default function Navbar() {
           ))}
           <a
             href={site.phoneHref}
+            onClick={() => setMobileOpen(false)}
             className="text-xl font-bold text-[#2C2C2A]"
           >
             {site.phoneDisplay}
@@ -201,6 +227,7 @@ export default function Navbar() {
           <button
             onClick={() => setLang(lang === 'en' ? 'es' : 'en')}
             className="text-lg font-medium"
+            aria-label={lang === 'en' ? 'Switch language to Spanish' : 'Switch language to English'}
           >
             <span className={lang === 'en' ? 'text-[#007FA3]' : 'text-[#888780]'}>
               EN

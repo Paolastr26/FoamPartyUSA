@@ -1,5 +1,5 @@
-import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
+import { ArrowRight, Phone, Sparkles } from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
 import { media } from '../data/media';
 import { site } from '../data/site';
 import Reveal from './motion/Reveal';
@@ -19,7 +19,7 @@ export default function Hero() {
       className="relative flex min-h-screen items-center overflow-hidden bg-[#061D2F] bg-cover bg-center"
       aria-labelledby="hero-title"
       style={{
-        backgroundImage: `linear-gradient(180deg, rgba(6,29,47,0.64) 0%, rgba(6,29,47,0.44) 42%, rgba(6,29,47,0.34) 100%), url(${media.groupPhoto})`,
+        backgroundImage: `linear-gradient(180deg, rgba(6,29,47,0.64) 0%, rgba(6,29,47,0.44) 42%, rgba(6,29,47,0.34) 100%), url(${media.heroBackground})`,
         backgroundPosition: 'center top',
       }}
     >
@@ -59,12 +59,12 @@ export default function Hero() {
                   <ArrowRight size={20} />
                 </Button>
                 <Button
-                  href="#contact"
+                  href={site.directContactHref}
                   variant="outline"
                   size="lg"
                   className="subscribe-contact-button"
                 >
-                  <MessageCircle size={19} />
+                  <Phone size={19} />
                   {t.hero.contactUs}
                 </Button>
               </div>

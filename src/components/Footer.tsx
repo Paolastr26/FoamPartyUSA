@@ -1,4 +1,4 @@
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import { Instagram, Facebook } from 'lucide-react';
 import penguinLogo from '../assets/img/Logo-transparent.png';
 import titleLogo from '../assets/img/foamPartyTextLogo-transparent.png';
@@ -104,10 +104,10 @@ export default function Footer() {
               {site.phoneDisplay}
             </a>
             <a
-              href={`mailto:${site.email}`}
+              href={site.emailHref}
               className="text-[#888] hover:text-[#5BC8EE] transition-colors text-sm"
             >
-              {site.email}
+              {site.publicEmail}
             </a>
             <p className="text-[#888] text-xs mt-4">{t.footer.copyright}</p>
           </div>
