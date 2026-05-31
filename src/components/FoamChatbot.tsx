@@ -12,7 +12,7 @@ import logo from '../assets/img/Logo-transparent.png';
 import { useLanguage } from '../context/LanguageContext';
 import { site } from '../data/site';
 
-type ChatTopicKey = 'safety' | 'setup' | 'space' | 'waterPower' | 'weather' | 'booking';
+type ChatTopicKey = 'safety' | 'grass' | 'travel' | 'setup' | 'weather' | 'booking';
 
 export default function FoamChatbot() {
   const { t } = useLanguage();
@@ -23,6 +23,10 @@ export default function FoamChatbot() {
     key: ChatTopicKey;
     label: string;
     answer: string;
+    cta?: {
+      href: string;
+      label: string;
+    };
   }> = [
     {
       key: 'safety',
@@ -30,19 +34,23 @@ export default function FoamChatbot() {
       answer: t.chatbot.topics.safety.answer,
     },
     {
+      key: 'grass',
+      label: t.chatbot.topics.grass.label,
+      answer: t.chatbot.topics.grass.answer,
+    },
+    {
+      key: 'travel',
+      label: t.chatbot.topics.travel.label,
+      answer: t.chatbot.topics.travel.answer,
+    },
+    {
       key: 'setup',
       label: t.chatbot.topics.setup.label,
       answer: t.chatbot.topics.setup.answer,
-    },
-    {
-      key: 'space',
-      label: t.chatbot.topics.space.label,
-      answer: t.chatbot.topics.space.answer,
-    },
-    {
-      key: 'waterPower',
-      label: t.chatbot.topics.waterPower.label,
-      answer: t.chatbot.topics.waterPower.answer,
+      cta: {
+        href: '#setup-requirements',
+        label: t.chatbot.actions.setupRequirements,
+      },
     },
     {
       key: 'weather',
@@ -53,6 +61,10 @@ export default function FoamChatbot() {
       key: 'booking',
       label: t.chatbot.topics.booking.label,
       answer: t.chatbot.topics.booking.answer,
+      cta: {
+        href: '#book',
+        label: t.chatbot.actions.requestQuote,
+      },
     },
   ];
 
@@ -160,6 +172,17 @@ export default function FoamChatbot() {
               <p className="text-sm leading-relaxed text-white/78">
                 {currentTopic.answer}
               </p>
+
+              {currentTopic.cta && (
+                <a
+                  href={currentTopic.cta.href}
+                  onClick={() => setIsOpen(false)}
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#5BC8EE]/35 bg-[#5BC8EE]/12 px-4 py-3 text-sm font-black text-white transition hover:border-[#5BC8EE]/80 hover:bg-[#5BC8EE]/18 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5BC8EE]"
+                >
+                  <ArrowRight size={16} />
+                  {currentTopic.cta.label}
+                </a>
+              )}
 
               <div className="mt-4 grid grid-cols-2 gap-2">
                 <a

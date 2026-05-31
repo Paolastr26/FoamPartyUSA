@@ -222,33 +222,35 @@ export const translations = {
       topics: {
         safety: {
           label: "Is the foam safe?",
-          answer: "Yes. The foam is made for kid-friendly events, and the setup is planned around a clean, supervised party area.",
+          answer: "Yes. Our foam solution is biodegradable, non-toxic, and hypoallergenic. Our setups are planned with safety, cleanliness, and responsible adult supervision in mind.",
+        },
+        grass: {
+          label: "Will the foam hurt my grass?",
+          answer: "No. The foam will not hurt your grass.",
+        },
+        travel: {
+          label: "Do you travel?",
+          answer: "Yes. We serve Pittsburgh and surrounding areas. Send us your event location so we can confirm availability.",
         },
         setup: {
-          label: "What do you bring?",
-          answer: "The team brings the foam equipment, handles the setup, and keeps the foam flowing so you can focus on the party.",
-        },
-        space: {
-          label: "How much space do I need?",
-          answer: "A backyard, driveway, or open event area can work well. Share your event location and guest count so the team can confirm the best setup.",
-        },
-        waterPower: {
-          label: "Do I need water or power?",
-          answer: "A nearby water source and power outlet usually help. If you are unsure, send the event details and the team can guide you.",
+          label: "What do I need for setup?",
+          answer: "You will need access to electricity, a clean water supply with a garden hose connection, an outdoor space, and a clear suitable surface. Adult supervision is required for children under 15.",
         },
         weather: {
           label: "What if it rains?",
           answer: "Light rain can still be fun, but severe weather or lightning may require rescheduling for everyone's safety.",
         },
         booking: {
-          label: "How do I book?",
-          answer: "Use the quote form or contact the team directly with your date, location, event type, and estimated guest count.",
+          label: "How do I request a quote?",
+          answer: "Tell us about your event and we will help you find the right setup. Use the quote form to get started.",
         },
       },
       actions: {
         call: "Call",
         whatsapp: "WhatsApp",
         quote: "Go to quote form",
+        setupRequirements: "View setup requirements",
+        requestQuote: "Request a quote",
       },
     },
     partners: {
@@ -520,34 +522,36 @@ export const translations = {
       intro: "Hola! Te ayudo con preguntas rapidas sobre la fiesta de espuma. Para detalles del evento o disponibilidad, contacta directo al equipo.",
       topics: {
         safety: {
-          label: "La espuma es segura?",
-          answer: "Si. La espuma esta pensada para eventos familiares y el montaje se organiza en un area limpia y supervisada.",
+          label: "¿La espuma es segura?",
+          answer: "Sí. Nuestra solución de espuma es biodegradable, no tóxica e hipoalergénica. Nuestros montajes se planifican tomando en cuenta la seguridad, la limpieza y la supervisión responsable de adultos.",
+        },
+        grass: {
+          label: "¿La espuma dañará el césped?",
+          answer: "No. La espuma no dañará el césped.",
+        },
+        travel: {
+          label: "¿Se trasladan a otras áreas?",
+          answer: "Sí. Atendemos Pittsburgh y sus alrededores. Envíanos la ubicación del evento para confirmar disponibilidad.",
         },
         setup: {
-          label: "Que llevan ustedes?",
-          answer: "El equipo lleva la maquina de espuma, hace la instalacion y mantiene la espuma activa para que tu solo disfrutes la fiesta.",
-        },
-        space: {
-          label: "Cuanto espacio necesito?",
-          answer: "Un patio, driveway o area abierta puede funcionar muy bien. Comparte la ubicacion y cantidad de invitados para confirmar el mejor montaje.",
-        },
-        waterPower: {
-          label: "Necesito agua o luz?",
-          answer: "Normalmente ayuda tener una toma de agua y un outlet cerca. Si no estas seguro, envia los detalles y el equipo te orienta.",
+          label: "¿Qué necesito para el montaje?",
+          answer: "Necesitarás acceso a electricidad, suministro de agua limpia con conexión para manguera de jardín, un espacio exterior y una superficie adecuada y despejada. Se requiere supervisión de adultos para menores de 15 años.",
         },
         weather: {
           label: "Que pasa si llueve?",
           answer: "Una lluvia ligera puede seguir siendo divertida, pero clima severo o rayos pueden requerir reprogramar por seguridad.",
         },
         booking: {
-          label: "Como reservo?",
-          answer: "Usa el formulario de cotizacion o contacta directo con la fecha, ubicacion, tipo de evento y cantidad estimada de invitados.",
+          label: "¿Cómo solicito una cotización?",
+          answer: "Cuéntanos sobre tu evento y te ayudaremos a encontrar el montaje adecuado. Usa el formulario de cotización para comenzar.",
         },
       },
       actions: {
         call: "Llamar",
         whatsapp: "WhatsApp",
         quote: "Ir al formulario",
+        setupRequirements: "Ver requisitos de instalación",
+        requestQuote: "Solicitar cotización",
       },
     },
     partners: {
