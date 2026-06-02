@@ -1,6 +1,7 @@
 import { useLanguage } from '../hooks/useLanguage';
 import apcaLogo from '../assets/partners/apca-logo.png';
 import drcLogo from '../assets/partners/drc-printing.jpeg';
+import froggysFogLogo from '../assets/partners/froggys-fog-logo.png';
 import nacaLogo from '../assets/partners/naca-mid-atlantic.png';
 import Stagger from './motion/Stagger';
 import Container from './ui/Container';
@@ -22,6 +23,8 @@ const partners = [
   },
   {
     name: "Froggy's Fog",
+    logo: froggysFogLogo,
+    alt: "Froggy's Fog",
     href: 'https://www.froggysfog.com/',
   },
 ];
@@ -46,7 +49,7 @@ export default function OurPartners() {
                 {partner.logo ? (
                   <img
                     src={partner.logo}
-                    alt={`${partner.name} logo`}
+                    alt={partner.alt ?? `${partner.name} logo`}
                     className="max-h-20 max-w-full object-contain"
                     loading="lazy"
                   />

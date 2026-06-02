@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowRight,
   CalendarCheck,
@@ -18,6 +18,9 @@ export default function FoamChatbot() {
   const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [activeTopic, setActiveTopic] = useState<ChatTopicKey>('safety');
+  const handleClose = useCallback(() => {
+    setIsOpen(false);
+  }, []);
 
   const topics: Array<{
     key: ChatTopicKey;
@@ -75,14 +78,14 @@ export default function FoamChatbot() {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setIsOpen(false);
+        handleClose();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
 
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen]);
+  }, [handleClose, isOpen]);
 
   return (
     <>
@@ -96,7 +99,7 @@ export default function FoamChatbot() {
             <div className="chatbot-header-glow" aria-hidden="true" />
             <button
               type="button"
-              onClick={() => setIsOpen(false)}
+              onClick={handleClose}
               className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/18"
               aria-label={t.chatbot.closeLabel}
             >
@@ -176,7 +179,7 @@ export default function FoamChatbot() {
               {currentTopic.cta && (
                 <a
                   href={currentTopic.cta.href}
-                  onClick={() => setIsOpen(false)}
+                  onClick={handleClose}
                   className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#5BC8EE]/35 bg-[#5BC8EE]/12 px-4 py-3 text-sm font-black text-white transition hover:border-[#5BC8EE]/80 hover:bg-[#5BC8EE]/18 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5BC8EE]"
                 >
                   <ArrowRight size={16} />
@@ -203,7 +206,7 @@ export default function FoamChatbot() {
                 </a>
                 <a
                   href="/#book"
-                  onClick={() => setIsOpen(false)}
+                  onClick={handleClose}
                   className="brand-cta col-span-2 inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-black"
                 >
                   <CalendarCheck size={16} />
@@ -217,7 +220,14 @@ export default function FoamChatbot() {
 
       <button
         type="button"
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={() => {
+          if (isOpen) {
+            handleClose();
+            return;
+          }
+
+          setIsOpen(true);
+        }}
         className="chatbot-launcher fixed bottom-5 right-4 z-[71] flex items-center gap-3 rounded-full bg-[#061d2f] py-2 pl-2 pr-5 text-white shadow-[0_18px_50px_rgba(6,29,47,0.32)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#0b2b45] sm:right-6"
         aria-label={isOpen ? t.chatbot.closeLabel : t.chatbot.openLabel}
         aria-expanded={isOpen}

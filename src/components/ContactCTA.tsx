@@ -1,4 +1,5 @@
-import { MessageCircle } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import { site } from '../data/site';
 import { useLanguage } from '../hooks/useLanguage';
 import Reveal from './motion/Reveal';
 import Container from './ui/Container';
@@ -19,10 +20,10 @@ export default function ContactCTA() {
           </h3>
 
           <a
-            href="#book"
+            href={site.phoneHref}
             className="subscribe-contact-button inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-black transition-all duration-300 hover:-translate-y-0.5"
           >
-            <MessageCircle size={19} />
+            <Phone size={19} />
             {t.contactCta.button}
           </a>
 

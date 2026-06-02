@@ -237,13 +237,13 @@ export const translations = {
     contactCta: {
       eyebrow: "Direct contact",
       title: "Want to talk through your event?",
-      button: "Contact Us",
+      button: "Call Us",
       note: "Contact me directly or someone from my team.",
     },
     chatbot: {
       panelLabel: "Foam Party quick help",
       openLabel: "Open Foam Party chat",
-      closeLabel: "Close Foam Party chat",
+      closeLabel: "Close chat",
       closeButton: "Close",
       bubbleLabel: "Need help?",
       eyebrow: "Foam helper",
@@ -569,13 +569,13 @@ export const translations = {
     contactCta: {
       eyebrow: "Contacto directo",
       title: "¿Quieres hablar sobre tu evento?",
-      button: "Contáctanos",
+      button: "Llámanos",
       note: "Contacta directo conmigo o alguien de mi equipo.",
     },
     chatbot: {
       panelLabel: "Ayuda rapida de Foam Party",
       openLabel: "Abrir chat de Foam Party",
-      closeLabel: "Cerrar chat de Foam Party",
+      closeLabel: "Cerrar chat",
       closeButton: "Cerrar",
       bubbleLabel: "Tienes dudas?",
       eyebrow: "Asistente foam",
