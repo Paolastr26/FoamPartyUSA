@@ -20,6 +20,10 @@ const partners = [
     name: 'NACA Mid Atlantic',
     logo: nacaLogo,
   },
+  {
+    name: "Froggy's Fog",
+    href: 'https://www.froggysfog.com/',
+  },
 ];
 
 export default function OurPartners() {
@@ -35,16 +39,22 @@ export default function OurPartners() {
           className="mb-12"
         />
 
-        <Stagger className="grid gap-4 sm:grid-cols-3">
+        <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {partners.map((partner) => {
             const content = (
               <div className="partner-logo-card flex h-32 items-center justify-center rounded-lg border border-white/[0.08] bg-[#111A22] p-6 shadow-[0_18px_48px_rgba(6,29,47,0.16)]">
-                <img
-                  src={partner.logo}
-                  alt={`${partner.name} logo`}
-                  className="max-h-20 max-w-full object-contain"
-                  loading="lazy"
-                />
+                {partner.logo ? (
+                  <img
+                    src={partner.logo}
+                    alt={`${partner.name} logo`}
+                    className="max-h-20 max-w-full object-contain"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span className="text-center text-2xl font-black text-white">
+                    {partner.name}
+                  </span>
+                )}
               </div>
             );
 

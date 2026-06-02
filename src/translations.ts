@@ -147,11 +147,14 @@ export const translations = {
     },
     // Testimonials
     testimonials: {
-      title: "What people ",
-      titleAccent: "say",
+      title: "What families are saying",
+      titleAccent: "",
+      subtitle: "Real experiences from foam-filled celebrations across Pittsburgh.",
       googleSource: "Google Review",
-      googleCta: "Read more Google reviews",
       starLabel: "5 star Google Review",
+      fiveStars: "5 stars",
+      previousLabel: "Previous reviews",
+      nextLabel: "Next reviews",
     },
     // FAQ
     faq: {
@@ -476,11 +479,14 @@ export const translations = {
     },
     // Testimonials
     testimonials: {
-      title: "Lo que la gente ",
-      titleAccent: "dice",
+      title: "Lo que dicen las familias",
+      titleAccent: "",
+      subtitle: "Experiencias reales de celebraciones llenas de espuma en Pittsburgh.",
       googleSource: "Reseña de Google",
-      googleCta: "Ver más reseñas en Google",
       starLabel: "Reseña de Google de 5 estrellas",
+      fiveStars: "5 estrellas",
+      previousLabel: "Reseñas anteriores",
+      nextLabel: "Reseñas siguientes",
     },
     // FAQ
     faq: {
