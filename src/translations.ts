@@ -233,6 +233,9 @@ export const translations = {
       success: "You're in! 🫧",
       error: "We couldn't save your email. Please try again.",
       disclaimer: "By subscribing, you agree to receive promotional emails from Foam Party Pittsburgh. You can unsubscribe at any time.",
+      consentLabel: "I agree to receive promotional emails about foam events, seasonal offers, community events, updates, and giveaways.",
+      consentError: "Please confirm that you agree to receive promotional emails.",
+      processingConsent: "I agree to allow Foam Party Pittsburgh LLC to store and process my email address for promotional communications.",
     },
     contactCta: {
       eyebrow: "Direct contact",
@@ -565,6 +568,9 @@ export const translations = {
       success: "¡Estás dentro! 🫧",
       error: "No pudimos guardar tu correo. Intenta de nuevo.",
       disclaimer: "Al suscribirte, aceptas recibir correos promocionales de Foam Party Pittsburgh. Puedes cancelar la suscripción en cualquier momento.",
+      consentLabel: "Acepto recibir correos promocionales sobre eventos de espuma, ofertas de temporada, eventos comunitarios, novedades y sorteos.",
+      consentError: "Confirma que aceptas recibir correos promocionales.",
+      processingConsent: "Acepto que Foam Party Pittsburgh LLC almacene y procese mi correo electrónico para comunicaciones promocionales.",
     },
     contactCta: {
       eyebrow: "Contacto directo",

@@ -15,9 +15,12 @@ VITE_HUBSPOT_PORTAL_ID
 VITE_HUBSPOT_REGION
 VITE_HUBSPOT_QUOTE_FORM_ID
 VITE_HUBSPOT_PROMO_FORM_ID
+VITE_HUBSPOT_PROMO_SUBSCRIPTION_TYPE_ID
 ```
 
 Nota: el proyecto usa `VITE_HUBSPOT_PROMO_FORM_ID` para el formulario promocional de suscripción. No existe actualmente una variable llamada `VITE_HUBSPOT_SUBSCRIBE_FORM_ID`.
+
+`VITE_HUBSPOT_PROMO_SUBSCRIPTION_TYPE_ID` corresponde al tipo de suscripción de HubSpot `Foam Party Promotions & Events`.
 
 ## 3. Flujo de cotización
 
@@ -33,9 +36,11 @@ Si el envío a HubSpot falla, el proyecto mantiene un fallback por email cuando 
 
 El flujo promocional usa su propio form ID de HubSpot: `VITE_HUBSPOT_PROMO_FORM_ID`.
 
-Este formulario captura únicamente el email para promociones, eventos, novedades y sorteos. La sección muestra consentimiento visible antes del envío.
+Este formulario captura únicamente el email para promociones, eventos, novedades y sorteos. La sección exige una casilla visible de consentimiento antes del envío.
 
 En HubSpot debe existir un segmento activo para contactos promocionales, separado de los contactos que solo solicitan cotización.
+
+El consentimiento promocional se registra con `legalConsentOptions` y el tipo `Foam Party Promotions & Events`. El formulario promocional sigue enviando únicamente el campo `email` dentro de `fields`.
 
 ## 5. Pasos de migración
 
@@ -56,6 +61,7 @@ En HubSpot debe existir un segmento activo para contactos promocionales, separad
 - [ ] Desarrolladora tiene acceso correcto.
 - [ ] Formulario de cotización oficial creado.
 - [ ] Formulario promocional oficial creado.
+- [ ] Tipo de suscripción `Foam Party Promotions & Events` configurado.
 - [ ] Propiedades del evento configuradas.
 - [ ] Notificaciones de cotización activas.
 - [ ] Segmento de suscriptores creado.

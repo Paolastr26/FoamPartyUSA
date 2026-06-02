@@ -3,11 +3,24 @@ interface HubSpotField {
   value: string | number | boolean | null | undefined;
 }
 
+interface HubSpotLegalConsentOptions {
+  consent: {
+    consentToProcess: boolean;
+    text: string;
+    communications: Array<{
+      value: boolean;
+      subscriptionTypeId: number;
+      text: string;
+    }>;
+  };
+}
+
 interface SubmitHubSpotFormOptions {
   portalId: string;
   formId: string;
   fields: HubSpotField[];
   pageName: string;
+  legalConsentOptions?: HubSpotLegalConsentOptions;
 }
 
 function getCookie(name: string) {
@@ -20,6 +33,7 @@ export async function submitHubSpotForm({
   formId,
   fields,
   pageName,
+  legalConsentOptions,
 }: SubmitHubSpotFormOptions) {
   const endpoint = `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`;
   const hutk = getCookie('hubspotutk');
@@ -42,6 +56,7 @@ export async function submitHubSpotForm({
         pageUri: window.location.href,
         pageName,
       },
+      ...(legalConsentOptions ? { legalConsentOptions } : {}),
     }),
   });
 
@@ -52,4 +67,3 @@ export async function submitHubSpotForm({
 
   return response.json();
 }
-

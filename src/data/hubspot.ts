@@ -1,10 +1,12 @@
 export const hubspot = {
-  portalId: import.meta.env.VITE_HUBSPOT_PORTAL_ID ?? '51528496',
-  region: import.meta.env.VITE_HUBSPOT_REGION ?? 'na1',
+  portalId: import.meta.env.VITE_HUBSPOT_PORTAL_ID ?? '246350902',
+  region: import.meta.env.VITE_HUBSPOT_REGION ?? 'na2',
   promoFormId:
     import.meta.env.VITE_HUBSPOT_PROMO_FORM_ID ??
-    '3a2c8fa3-e771-4b87-a6eb-5c42f896e1ea',
+    'aa716a0c-b191-4ce7-8687-ff254cd58574',
   quoteFormId:
     import.meta.env.VITE_HUBSPOT_QUOTE_FORM_ID ??
-    '79212f92-45d9-4478-b678-104976a0df34',
+    'b073f0ac-d40d-4d02-bb5a-162f3962be6e',
+  promoSubscriptionTypeId:
+    import.meta.env.VITE_HUBSPOT_PROMO_SUBSCRIPTION_TYPE_ID ?? '2855316655',
 } as const;
