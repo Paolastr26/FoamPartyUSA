@@ -25,7 +25,7 @@ const partners = [
     name: "Froggy's Fog",
     logo: froggysFogLogo,
     alt: "Froggy's Fog",
-    href: 'https://www.froggysfog.com/',
+    href: 'https://www.froggysfog.com/fluids/foam-fluid',
   },
 ];
 

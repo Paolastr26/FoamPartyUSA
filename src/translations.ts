@@ -328,7 +328,7 @@ export const translations = {
     // Footer
     footer: {
       tagline: "Bringing the cleanest, craziest fun to Pittsburgh",
-      copyright: "© 2024 Foam Party Pittsburgh. All rights reserved.",
+      copyright: "© 2015 Foam Party Pittsburgh LLC. All rights reserved.",
       privacy: "Privacy Policy",
       terms: "Terms of Service",
       status: "System Status",
@@ -660,7 +660,7 @@ export const translations = {
     // Footer
     footer: {
       tagline: "Traemos la diversión más limpia y loca a Pittsburgh",
-      copyright: "© 2024 Foam Party Pittsburgh. Todos los derechos reservados.",
+      copyright: "© 2015 Foam Party Pittsburgh LLC. Todos los derechos reservados.",
       privacy: "Política de Privacidad",
       terms: "Términos de Servicio",
       status: "Estado del Sistema",
