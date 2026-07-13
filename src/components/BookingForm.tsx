@@ -9,10 +9,12 @@ import Container from './ui/Container';
 
 interface FormData {
   fullName: string;
+  organizationName: string;
+  mailingAddress: string;
   email: string;
   phone: string;
   guests: string;
-  address: string;
+  ageGroup: string;
   date: string;
   time: string;
   waterAccess: string;
@@ -23,10 +25,12 @@ interface FormData {
 
 const initialFormState: FormData = {
   fullName: '',
+  organizationName: '',
+  mailingAddress: '',
   email: '',
   phone: '',
   guests: '',
-  address: '',
+  ageGroup: '',
   date: '',
   time: '',
   waterAccess: '',
@@ -58,14 +62,16 @@ export default function BookingForm() {
   const lastName = lastNameParts.join(' ');
 
   const eventSummary = [
+    `Organization Name: ${formState.organizationName || 'Not provided'}`,
+    `Mailing Address: ${formState.mailingAddress}`,
     `Guests: ${formState.guests}`,
-    `Address: ${formState.address}`,
+    `Age Group: ${formState.ageGroup || 'Not provided'}`,
     `Date: ${formState.date}`,
     `Time: ${formState.time}`,
-    `Water access: ${formState.waterAccess}`,
-    `Power outlet: ${formState.powerGrid}`,
-    `Surface: ${formState.terrain}`,
-    `Details: ${formState.details || 'N/A'}`,
+    `Water Access: ${formState.waterAccess}`,
+    `Power Outlet: ${formState.powerGrid}`,
+    `Surface Type: ${formState.terrain}`,
+    `Additional Details: ${formState.details || 'Not provided'}`,
   ].join('\n');
 
   const openMailFallback = () => {
@@ -75,14 +81,7 @@ export default function BookingForm() {
         `Name: ${formState.fullName}`,
         `Email: ${formState.email}`,
         `Phone: ${formState.phone}`,
-        `Guests: ${formState.guests}`,
-        `Address: ${formState.address}`,
-        `Date: ${formState.date}`,
-        `Time: ${formState.time}`,
-        `Water access: ${formState.waterAccess}`,
-        `Power outlet: ${formState.powerGrid}`,
-        `Surface: ${formState.terrain}`,
-        `Details: ${formState.details || 'N/A'}`,
+        eventSummary,
       ].join('\n')
     );
 
@@ -197,7 +196,40 @@ export default function BookingForm() {
 
                 <div className="space-y-2">
                   <label className="flex items-center gap-2 text-sm font-medium text-white">
-                    <Mail size={16} className="text-[#A78BFA]" />
+                    <Users size={16} className="text-[#A78BFA]" />
+                    {t.booking.organizationName}
+                  </label>
+                  <input
+                    type="text"
+                    name="organizationName"
+                    value={formState.organizationName}
+                    onChange={handleChange}
+                    className={fieldClass}
+                    placeholder={t.booking.organizationName}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <label className="flex items-center gap-2 text-sm font-medium text-white">
+                    <MapPin size={16} className="text-[#F472B6]" />
+                    {t.booking.mailingAddress}
+                  </label>
+                  <input
+                    type="text"
+                    name="mailingAddress"
+                    value={formState.mailingAddress}
+                    onChange={handleChange}
+                    required
+                    className={fieldClass}
+                    placeholder={t.booking.mailingAddress}
+                  />
+                </div>
+              </div>
+
+              <div className="mb-8 grid gap-6 md:grid-cols-3">
+                <div className="space-y-2">
+                  <label className="flex items-center gap-2 text-sm font-medium text-white">
+                    <Mail size={16} className="text-[#5BC8EE]" />
                     {t.booking.email}
                   </label>
                   <input
@@ -213,7 +245,7 @@ export default function BookingForm() {
 
                 <div className="space-y-2">
                   <label className="flex items-center gap-2 text-sm font-medium text-white">
-                    <Phone size={16} className="text-[#F472B6]" />
+                    <Phone size={16} className="text-[#A78BFA]" />
                     {t.booking.phone}
                   </label>
                   <input
@@ -226,12 +258,9 @@ export default function BookingForm() {
                     placeholder={t.booking.phone}
                   />
                 </div>
-              </div>
-
-              <div className="mb-8 grid gap-6 md:grid-cols-4">
                 <div className="space-y-2">
                   <label className="flex items-center gap-2 text-sm font-medium text-white">
-                    <Users size={16} className="text-[#5BC8EE]" />
+                    <Users size={16} className="text-[#F472B6]" />
                     {t.booking.guests}
                   </label>
                   <input
@@ -243,6 +272,24 @@ export default function BookingForm() {
                     min="1"
                     className={fieldClass}
                     placeholder={t.booking.guests}
+                  />
+                </div>
+              </div>
+
+              <div className="mb-8 grid gap-6 md:grid-cols-4">
+                <div className="space-y-2">
+                  <label className="flex items-center gap-2 text-sm font-medium text-white">
+                    <Users size={16} className="text-[#5BC8EE]" />
+                    {t.booking.ageGroup}
+                  </label>
+                  <input
+                    type="text"
+                    name="ageGroup"
+                    value={formState.ageGroup}
+                    onChange={handleChange}
+                    required
+                    className={fieldClass}
+                    placeholder={t.booking.ageGroup}
                   />
                 </div>
 
@@ -305,22 +352,6 @@ export default function BookingForm() {
                     </option>
                   </select>
                 </div>
-              </div>
-
-              <div className="mb-8">
-                <label className="mb-2 flex items-center gap-2 text-sm font-medium text-white">
-                  <MapPin size={16} className="text-[#F472B6]" />
-                  {t.booking.address}
-                </label>
-                <input
-                  type="text"
-                  name="address"
-                  value={formState.address}
-                  onChange={handleChange}
-                  required
-                  className={fieldClass}
-                  placeholder={t.booking.address}
-                />
               </div>
 
               <div className="mb-8 grid gap-6 md:grid-cols-2">
