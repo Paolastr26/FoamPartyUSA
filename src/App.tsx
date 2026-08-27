@@ -1,0 +1,34 @@
+import { LanguageProvider } from './context/LanguageContext';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Protocols from './components/Protocols';
+import PhotoMarquee from './components/PhotoMarquee';
+import VideoSection from './components/VideoSection';
+import Testimonials from './components/Testimonials';
+import FAQ from './components/FAQ';
+import BookingForm from './components/BookingForm';
+import EmailSubscribe from './components/EmailSubscribe';
+import Footer from './components/Footer';
+
+function App() {
+  return (
+    <LanguageProvider>
+      <div className="min-h-screen" style={{ background: '#FAFAF7' }}>
+        <Navbar />
+        <main>
+          <Hero />
+          <Protocols />
+          <PhotoMarquee />
+          <VideoSection />
+          <Testimonials />
+          <FAQ />
+          <BookingForm />
+          <EmailSubscribe />
+        </main>
+        <Footer />
+      </div>
+    </LanguageProvider>
+  );
+}
+
+export default App;
