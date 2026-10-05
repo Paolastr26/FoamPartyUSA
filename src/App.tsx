@@ -16,7 +16,6 @@ import PrivacyPolicy from './components/PrivacyPolicy';
 import Footer from './components/Footer';
 import SplashIntro from './components/SplashIntro';
 import FoamChatbot from './components/FoamChatbot';
-import PromotionPopup from './components/PromotionPopup';
 
 function App() {
   const isPrivacyPage = window.location.pathname.replace(/\/$/, '') === '/privacy';
@@ -25,7 +24,6 @@ function App() {
     <LanguageProvider>
       <div className="min-h-screen" style={{ background: '#FAFAF7' }}>
         {!isPrivacyPage && <SplashIntro />}
-        {!isPrivacyPage && <PromotionPopup />}
         <Navbar />
         <main>
           {isPrivacyPage ? (
